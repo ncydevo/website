@@ -28,7 +28,7 @@ It's done when:
 
 | # | Ticket | Depends on | Status |
 |---|--------|-----------|--------|
-| 01 | [Scaffold Eleventy + agent docs](tickets/01-scaffold.md) | — | todo |
+| 01 | [Scaffold Eleventy + agent docs](tickets/01-scaffold.md) | — | done |
 | 02 | [Capture the live site as reference](tickets/02-capture-reference.md) | — | todo |
 | 03 | [Design tokens, fonts, base CSS](tickets/03-design-tokens.md) | 01, 02 | todo |
 | 04 | [Site chrome: header, mobile menu, footer](tickets/04-chrome.md) | 03 | todo |

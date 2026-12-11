@@ -1,6 +1,6 @@
 # 01 Scaffold Eleventy + agent docs
 
-**Status:** todo
+**Status:** done (2026-12-11)
 
 ## Goal
 Set up an empty Eleventy project that builds to `_site/`, with the structure every later ticket relies on.
