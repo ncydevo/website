@@ -5,6 +5,12 @@
 ## Goal
 Make a local snapshot of the current site that later tickets build against, so they don't have to re-fetch WordPress.
 
+## Source (decided 2026-12-11)
+The user exports from WordPress into `reference/wordpress/` (gitignored): `export.xml` (Tools → Export, All content), `uploads/` (wp-content/uploads), and optionally `themes/` (the active theme and any child theme). Screenshots aren't needed with loose fidelity. Use the live site via the web-fetch agent only to fill gaps.
+
+## Still to fill in `src/_data/site.json`
+- The full organization name and the Instagram URL. The user may supply these later; otherwise get them from the export or the footer.
+
 ## Do
 - Find a fetch method that works. Plain `curl` gets a 403, so try a headless browser or the Chrome extension.
 - For all 18 pages, save into a reference folder outside `_site/` (and keep it out of the deploy):

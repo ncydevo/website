@@ -2,3 +2,6 @@ node_modules/
 _site/
 .DS_Store
 .cache/
+
+# WordPress export and raw reference material (may contain private data; not deployed)
+reference/
