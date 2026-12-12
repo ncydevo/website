@@ -31,23 +31,27 @@ sections:
   - type: cards
     background: white
     heading: Who We Serve
-    columns: 4
+    columns: 2
     items:
       - title: Youth mountain bikers
+        icon: /assets/images/serve/carabiner.png
         label: 6th–12th grade
         text: We work primarily with intermediate-to-advanced riders who are looking for an equity-focused, fun-loving community. Our Devo Membership includes a range of on- and off-bike programming, including femme-only options.
       - title: Youth riders
+        icon: /assets/images/serve/rider.png
         label: Ages 5–11
         text: Our ParkYDs and Homeschool Homies programs give young riders a safe space for learning to ride and adventure on their bikes—and provides coaching and mentorship opportunities for our older youth.
       - title: Our community!
+        icon: /assets/images/serve/mountains.png
+        label: Everyone
         text: Our shared passion for riding bikes brings us together. It also drives us to give back to the Twin Cities community in ways large and small.
       - title: Aspiring coaches
+        icon: /assets/images/serve/backpack.png
         label: Ages 18+
         text: For community members and parents who wish to support our mission, we offer coach certification (BICP) and training opportunities at various points throughout the year.
-
-  - type: text
-    body: |
-      **NCYD Femme Definition:** This term is used to identify an inclusive, female-centered space that aligns with our core value of community. Our femme-only programs and events are open to individuals who identify as female (regardless of sex assigned at birth), non-binary folks, allies, and anyone who wants to participate in a female-focused environment.
+    note:
+      title: NCYD Femme Definition
+      text: This term is used to identify an inclusive, female-centered space that aligns with our core value of community. Our femme-only programs and events are open to individuals who identify as female (regardless of sex assigned at birth), non-binary folks, allies, and anyone who wants to participate in a female-focused environment.
 
   - type: cards
     background: grey
@@ -59,7 +63,7 @@ sections:
         image: /images/home/devo.jpg
         alt: A racer in an orange helmet rides toward the camera on a wooded course.
         buttons:
-          - text: Explore Devo
+          - text: Explore
             url: /our-programs/youth-programs/devo-team/
             style: outline
       - title: ParkYDs
@@ -67,7 +71,7 @@ sections:
         image: /images/parkyds/hero.jpg
         alt: A young rider in a yellow helmet balances on a wooden ramp while other kids wait their turn.
         buttons:
-          - text: Explore ParkYDs
+          - text: Explore
             url: /our-programs/youth-programs/parkyds/
             style: outline
       - title: Homeschool Homies
@@ -75,7 +79,7 @@ sections:
         image: /images/homeschool-homies/20241024-140754-original-1.jpg
         alt: Two young riders pedal down a leaf-covered trail in the fall.
         buttons:
-          - text: Explore Homeschool Homies
+          - text: Explore
             url: /our-programs/youth-programs/homeschool-homies/
             style: outline
       - title: Adults
@@ -83,7 +87,7 @@ sections:
         image: /images/home/adult.jpg
         alt: A smiling rider with a race number holds a bunch of balloons while riding through a field.
         buttons:
-          - text: Explore Adult Programming
+          - text: Explore
             url: /our-programs/adult-programs/
             style: outline
 
@@ -113,7 +117,7 @@ sections:
         url: /our-programs/youth-programs/
 
   - type: quote
-    background: page
+    background: white
     imagePosition: left
     quote: NCYD is a place where you can really be yourself without having to impress anyone.
     name: Izzy, 17

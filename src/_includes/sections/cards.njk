@@ -1,6 +1,8 @@
 {#- Cards: a grid of short items, each with an optional photo and buttons.
     Fields: heading, intro, columns (2 | 3 | 4, default 3), background (default grey),
-    items: title, label (small line under the title, e.g. ages), text (Markdown), image + alt (optional), buttons (optional). -#}
+    items: title, label (small line under the title, e.g. ages), text (Markdown), image + alt (optional),
+    icon (optional small black PNG above the title, decorative), buttons (optional).
+    note: optional { title, text (Markdown) } shown in a grey box under the grid. -#}
 <section class="section section--{{ section.background or 'grey' }}">
   <div class="container">
     {%- if section.heading %}
@@ -9,12 +11,15 @@
     {%- if section.intro %}
     <p class="section__intro">{{ section.intro }}</p>
     {%- endif %}
-    <ul class="cards cards--{{ section.columns or 3 }}" role="list">
+    <ul class="cards cards--{{ section.columns or 3 }}{% if section.items[0].icon %} cards--icons{% endif %}" role="list">
       {#- asyncEach: the Markdown filter is async (see layouts/interior.njk) #}
       {%- asyncEach item in section.items %}
       <li class="card">
         {%- if item.image %}
         <div class="card__media"><img src="{{ item.image }}" alt="{{ item.alt }}" sizes="(min-width: 64rem) 30rem, 100vw"></div>
+        {%- endif %}
+        {%- if item.icon %}
+        <img eleventy:ignore class="card__icon" src="{{ item.icon }}" alt="" data-decorative width="80" height="80">
         {%- endif %}
         <h3 class="card__title">{{ item.title }}</h3>
         {%- if item.label %}
@@ -28,5 +33,11 @@
       </li>
       {%- endeach %}
     </ul>
+    {%- if section.note %}
+    <aside class="cards__note">
+      <h3 class="cards__note-title">{{ section.note.title }}</h3>
+      <div class="prose">{{ section.note.text | renderContent("md") | safe }}</div>
+    </aside>
+    {%- endif %}
   </div>
 </section>
