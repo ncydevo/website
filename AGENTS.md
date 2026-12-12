@@ -51,12 +51,12 @@ For changes beyond content. **Read `docs/decisions/` first**: each record explai
 
 ## Deploying
 
-No host has been chosen yet. On any static host:
+The code is on GitHub at `ncydevo/website` (branch `main`). Cloudflare Workers hosts the site and deploys every push to `main` automatically, a minute or two later (decision 0012). So publishing a change means committing it and pushing to `main`.
 
-- Build command: `npm run check`. It builds the site and refuses to deploy a broken one. Use Node 20 or newer.
-- Publish directory: `_site`.
-- Missing pages should show `404.html`; most hosts do this by default. `/about-us/gym-rentals/` stays missing on purpose (0002).
-- Redirects: Netlify and Cloudflare Pages use the generated `_site/_redirects`. Other hosts use the redirect pages the build makes. If a host needs another format, generate it from `src/_data/redirects.json` (0009).
+- Settings live in `wrangler.jsonc`. It serves `_site/` as static files, sends missing pages to `404.html`, and adds trailing slashes. Cloudflare applies `_site/_redirects` as 301 redirects (0009).
+- In Cloudflare's dashboard the build command is `npm run check` and the deploy command is `npx wrangler deploy`. A failing check stops the deploy, so a broken site never goes live.
+- To try the production setup locally: `npm run check`, then `npx wrangler dev`.
+- `/about-us/gym-rentals/` stays missing on purpose (0002).
 
 ## History
 

@@ -1,0 +1,13 @@
+// Cloudflare Workers settings: serve the built site (_site/) as static files.
+// There's no server code. See AGENTS.md ("Deploying") and docs/decisions/0012.
+{
+  "name": "ncydevo",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./_site",
+    // Missing pages get the branded 404 page, with a 404 status.
+    "not_found_handling": "404-page",
+    // /about-us redirects to /about-us/ and serves about-us/index.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}

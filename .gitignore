@@ -5,3 +5,4 @@ _site/
 
 # WordPress export and raw reference material (may contain private data; not deployed)
 reference/
+.wrangler/
