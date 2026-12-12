@@ -30,7 +30,7 @@ It's done when:
 |---|--------|-----------|--------|
 | 01 | [Scaffold Eleventy + agent docs](tickets/01-scaffold.md) | — | done |
 | 02 | [Capture the live site as reference](tickets/02-capture-reference.md) | — | done |
-| 03 | [Design tokens, fonts, base CSS](tickets/03-design-tokens.md) | 01, 02 | todo |
+| 03 | [Design tokens, fonts, base CSS](tickets/03-design-tokens.md) | 01, 02 | done |
 | 04 | [Site chrome: header, mobile menu, footer](tickets/04-chrome.md) | 03 | todo |
 | 05 | [Interior layout via the ParkYDs page](tickets/05-interior-layout.md) | 04 | todo |
 | 06 | [Interior pages: About section](tickets/06-pages-about.md) | 05 | todo |

@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Style guide
+description: Internal reference for the site's type, colors and buttons.
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<div class="container" style="padding-block: var(--section-pad)">
+  <p class="lead">Internal page: a quick look at the site's building blocks. It isn't linked from the menu.</p>
+
+  <h2 style="margin-top: var(--space-7)">Type</h2>
+  <div class="prose" style="margin-top: var(--space-5)">
+    <h1>Heading 1 · Creating summer biking adventures</h1>
+    <h2>Heading 2 · About ParkYDs</h2>
+    <h3>Heading 3 · Section heading</h3>
+    <h4>Heading 4 · The goal: build confidence</h4>
+    <h5>Heading 5 · Small heading</h5>
+    <p class="lead">Lead text. ParkYDs is a community-based summer biking program for kids.</p>
+    <p>Body text. Whether your child is just getting started or ready to take their biking to the next level, our mentored youth coaches meet them where they are. <a href="#">This is a link.</a> <strong>This is bold.</strong></p>
+    <ul><li>List item one</li><li>List item two</li></ul>
+  </div>
+
+  <h2 style="margin-top: var(--space-7)">Colors</h2>
+  <ul style="list-style:none; padding:0; margin-top: var(--space-5); display:grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-4)">
+    {% for c in ["text", "bg", "surface", "surface-alt", "surface-strong", "accent", "accent-strong", "inverse-bg", "inverse-text", "rule"] %}
+    <li><div style="height:4rem; background: var(--color-{{ c }}); outline: 1px solid var(--color-rule)"></div><code>--color-{{ c }}</code></li>
+    {% endfor %}
+  </ul>
+
+  <h2 style="margin-top: var(--space-7)">Buttons</h2>
+  <p style="margin-top: var(--space-5); display:flex; flex-wrap:wrap; gap: var(--space-4)">
+    <a class="button" href="#">Filled</a>
+    <a class="button button--outline" href="#">Outline</a>
+    <a class="button button--accent" href="#">Accent</a>
+  </p>
+</div>

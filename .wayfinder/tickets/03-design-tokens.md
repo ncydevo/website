@@ -1,6 +1,6 @@
 # 03 Design tokens, fonts, base CSS
 
-**Status:** todo
+**Status:** done (2026-12-11)
 
 ## Goal
 Turn the theme's look into one small, readable set of CSS tokens and base styles.

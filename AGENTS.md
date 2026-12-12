@@ -24,6 +24,13 @@ The site will be maintained by people who may not be developers, usually through
 | Decisions and why | `docs/decisions/` |
 | Rebuild plan and tickets (until the rebuild is finished) | `.wayfinder/map.md` |
 
+## Styling
+
+- All CSS is in `src/assets/css/main.css`. Colors, type sizes, spacing and the container width are design tokens (CSS custom properties) at the top of that file. Change a token, not individual rules, and don't hard-code colors in components.
+- Fonts are Archivo (everything) and Lexend (h1 only). They're self-hosted from `src/assets/fonts/`; licenses are alongside.
+- `/style-guide/` shows the type, colors and buttons. It isn't in the menu, and search engines are told not to index it.
+- Contrast: orange (`--color-accent`) is for backgrounds and decoration, with black text on it. For orange *text*, use `--color-accent-strong`. See `docs/decisions/0005-type-color-tokens.md`.
+
 ## Rules
 
 - URLs end with a trailing slash. Link to pages as `/about-us/volunteer/`, not `/about-us/volunteer`.
