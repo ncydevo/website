@@ -465,6 +465,9 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
   .section__heading { position: sticky; top: var(--space-6); align-self: start; }
 }
 
+/* Photo band: one photo across the full width (sections/photo.njk) */
+.photo-band img { display: block; width: 100%; height: clamp(16rem, 45vw, 40rem); object-fit: cover; }
+
 /* Gallery: a sideways-scrolling row of square photos */
 .gallery__scroller {
   overflow-x: auto;

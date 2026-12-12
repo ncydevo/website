@@ -31,6 +31,10 @@ sections:
         url: /our-programs/
         style: outline
 
+  - type: photo
+    image: /images/about/0b6a5134.jpg
+    alt: Four smiling teens in NCYD and team sweatshirts squeeze together for a photo.
+
   - type: cards
     heading: What makes NCYD unique?
     items:

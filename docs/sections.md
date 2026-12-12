@@ -52,6 +52,7 @@ Anything written below the closing `---` is shown as plain text right after the 
 | `split` | A photo beside text. | `image` + `alt`, `heading`, `label` (small line above the heading), `body` (Markdown), `buttons`, `imagePosition` (`left` or `right`), `background` |
 | `cards` | A grid of short items, each with an optional photo or icon and buttons. | `heading`, `intro`, `columns` (2, 3 or 4), `items` (each with `title`, optional `label` (a small line such as ages), `text` (Markdown), optional `image` + `alt`, optional `icon` (a small black PNG in `src/assets/images/serve/`, shown big above the title), optional `buttons`), optional `note` (`title` + `text`, shown in a grey box under the grid), `background` (default grey) |
 | `quote` | A rider's words on a dark band, with a photo. | `quote` (without quotation marks), `name` (for example "Izzy, 17"), `image` + `alt`, `imagePosition` |
+| `photo` | One photo across the full width of the page, as a break between sections. | `image`, `alt`, optional `position` (which part to keep when cropped, for example `"50% 30%"`) |
 | `statement` | One big sentence on a dark band, such as the mission. | `label` (for example "Our Mission"), `text` |
 | `timeline` | Years down the left, what happened on the right. | `heading`, `items` (each with `year` in quotes, like `"2024"`, and `text` (Markdown)) |
 | `faq` | Questions that open to show their answer. | `heading`, `items` (each with `question` and `answer` (Markdown)) |

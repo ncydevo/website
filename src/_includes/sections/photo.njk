@@ -1,0 +1,6 @@
+{#- Photo band: one photo across the full width of the page, as a visual
+    break between sections. Fields: image, alt, position (optional: which part
+    of the photo to keep when it's cropped, e.g. "50% 30%"; default centre). -#}
+<section class="photo-band">
+  <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="100vw"{% if section.position %} style="object-position: {{ section.position }}"{% endif %}>
+</section>
