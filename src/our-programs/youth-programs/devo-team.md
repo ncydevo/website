@@ -67,6 +67,11 @@ sections:
 
           Have questions or want to learn more? Email [info@ncydevo.org](mailto:info@ncydevo.org).
 
+  - type: text
+    background: grey
+    heading: Devo Team Add-On Programs
+    headingStyle: accent
+
   - type: split
     background: dark
     image: /images/devo-team/img-7161-2.jpg

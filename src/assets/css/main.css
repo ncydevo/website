@@ -458,6 +458,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 /* Text: sticky heading left, text right */
 /* headingStyle: accent, matching the old site's big blue headings (e.g. Devo
    Team Membership). Uses the darker blue so it passes contrast on grey. */
+.section__heading--band { position: static; }
 .section__heading--accent { color: var(--color-accent-strong); font-size: var(--text-h1); line-height: 1.05; }
 .section__split { display: grid; gap: var(--space-5); }
 @media (min-width: 64rem) {
