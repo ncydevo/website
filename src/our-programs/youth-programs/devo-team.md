@@ -11,6 +11,10 @@ hero:
     **Registration for 2027 NRTH DEVO is open! (NRTH WERX is closed).**
   image: /images/devo-team/0b6a5466-2.jpg
   alt: A racer rides down a dirt drop on a race course.
+  buttons:
+    - text: Apply
+      url: https://reg.ncydevo.org/s/login/SelfRegister
+      style: outline
 
 sections:
   - type: text
@@ -76,7 +80,6 @@ sections:
     background: dark
     image: /images/devo-team/img-7161-2.jpg
     alt: Riders walk their bikes along a wooden boardwalk through the woods at sunset.
-    label: Devo Team add-on program
     heading: On-the-Bike Trail Practices
     body: |
       Mountain bike practices targeting intermediate to advanced riders looking to increase their riding skills and challenge themselves to learn new skills and continue the joy of riding. These are coach-led, youth-driven practices allowing riders to help shape and choose how they want to practice including skills, endurance, and of course fun!
@@ -95,7 +98,6 @@ sections:
     imagePosition: right
     image: /images/devo-team/img-1336.jpg
     alt: Riders and a coach pose with their bikes under the NCYD Purpose tent.
-    label: Devo Team add-on program
     heading: Regional Race Events
     body: |
       The regional race program gives race-curious to race-enthusiastic riders a team home base, bringing NRTH DEVO and NRTH WERX riders together at select race events.
@@ -120,7 +122,6 @@ sections:
     background: dark
     image: /images/devo-team/e2c7a73d-415a-4da6-a975-50aa39ca5985.jpg
     alt: Teens lift weights during a strength session in a gym.
-    label: Devo Team add-on program
     heading: Devo Strength
     body: |
       Strength training is an important part of how we support riders on and off the bike. Focused on movement, injury prevention, safe muscle building, and positive body image for overall health and athletic performance.
@@ -132,7 +133,6 @@ sections:
     imagePosition: right
     image: /images/devo-team/img-8282-2.jpg
     alt: Tents glow under a full moon at a campsite on an adventure trip.
-    label: Devo Team add-on program
     heading: Adventure Trips
     body: |
       Where the friendship, fun, and magic happens—on and off the bike. These are youth-led single or multi-day adventure trips to regional or out-of-state locations.

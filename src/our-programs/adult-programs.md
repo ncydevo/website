@@ -15,6 +15,7 @@ sections:
     columns: 2
     items:
       - title: Coach Education and Training
+        text: Coming soon!
         image: /images/adult-programs/pxl-20250504-135343165-1.jpg
         alt: A coach helps a rider adjust their bike during a coaching session.
       # TODO (owner): gym rentals are going away, and /about-us/gym-rentals/ now

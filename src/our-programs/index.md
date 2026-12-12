@@ -25,6 +25,7 @@ sections:
     columns: 2
     items:
       - title: Youth Programs
+        text: Read up on our age-based programming options and register for upcoming programs.
         image: /images/programs/img-2041.jpg
         alt: Three young racers smile from their bikes at the start of a race.
         buttons:
