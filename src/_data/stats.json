@@ -1,0 +1,7 @@
+[
+  { "number": "1,024", "label": "satisfied enthusiasts", "icon": "/assets/images/stats/carabiner.png" },
+  { "number": "256", "label": "different trails", "icon": "/assets/images/stats/rider.png" },
+  { "number": "64", "label": "different locations", "icon": "/assets/images/stats/mountains.png" },
+  { "number": "512", "label": "realized adventures", "icon": "/assets/images/stats/backpack.png" },
+  { "number": "25", "label": "years of combined coaching experience", "icon": "/assets/images/stats/rope.png" }
+]

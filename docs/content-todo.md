@@ -27,7 +27,7 @@ These are known problems with the site's *content*, not its code. They were carr
 - Internal links now use canonical addresses. For example, "Meet Our Leaders" goes to `/about-us/leadership/`.
 - The Volunteer and Contact forms became email buttons (decision 0007).
 - Theme demo content removed:
-  - the counters ("1024 satisfied enthusiasts" and so on)
   - the "Adrenaline rush tour" gallery titles
-  - the placeholder icons
+  - the placeholder icons (the stats row keeps its five icons, at the owner's request)
+- The stats row's numbers were confirmed real by the owner on 2026-12-11. The 25 is "years of combined coaching experience". They now live in `src/_data/stats.json`.
 - NRTH DEVO's "Email info@ncydevo.org" now links to info@ (it pointed to nrthwerx@).

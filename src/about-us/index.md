@@ -59,5 +59,7 @@ sections:
             url: /our-approach/
             style: outline
 
+  - type: stats
+
   - type: actions
 ---

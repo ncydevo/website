@@ -1,0 +1,18 @@
+{#- The shared stats row: five columns, each with an icon, a big number and
+    a short label, on a full-width black band. It takes no fields: the
+    numbers, labels and icons are in src/_data/stats.json, so changing them
+    there changes every page. Icons are white PNGs in assets/images/stats/,
+    74px, shown at half size so they're sharp on high-resolution screens. -#}
+<section class="stats">
+  <h2 class="visually-hidden">NCYD by the numbers</h2>
+  <ul class="stats__list" role="list">
+    {%- for stat in stats %}
+    <li class="stats__item">
+      {#- decorative: the label says what the number is #}
+      <img eleventy:ignore class="stats__icon" src="{{ stat.icon }}" alt="" width="37" height="37">
+      <span class="stats__number">{{ stat.number }}</span>
+      <span class="stats__label">{{ stat.label }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

@@ -111,5 +111,7 @@ sections:
 
       To learn more about how you can partner with NCYD, contact [info@ncydevo.org](mailto:info@ncydevo.org).
 
+  - type: stats
+
   - type: actions
 ---

@@ -87,6 +87,8 @@ sections:
             url: /our-programs/adult-programs/
             style: outline
 
+  - type: stats
+
   - type: quote
     background: page
     quote: My favorite thing is the community. It’s what keeps me coming back. I've met so many awesome people at races, practices, and in the gym.

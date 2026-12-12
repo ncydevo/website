@@ -78,6 +78,8 @@ sections:
 
           NCYD hosts its first-ever Femme bikepacking trip in partnership with [Unruly Women](https://www.unrulywomen.org/).
 
+  - type: stats
+
   - type: split
     background: grey
     imagePosition: right
