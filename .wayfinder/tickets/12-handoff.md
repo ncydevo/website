@@ -1,6 +1,6 @@
 # 12 Handoff: docs, decisions, to-do list
 
-**Status:** todo
+**Status:** done (2026-12-11)
 
 ## Goal
 Leave the repo so someone else, or their AI, can keep the site running without the user.
@@ -19,3 +19,11 @@ Leave the repo so someone else, or their AI, can keep the site running without t
 
 ## Done when
 A fresh agent completes a sample edit from the docs alone.
+
+## Outcome
+- AGENTS.md rewritten as recipes for the common edits, a "how the site is built" section pointing at the decision records, deploy settings and history. Written with the writing-for-agents guidance: short, points to `docs/sections.md` instead of repeating it, rules phrased positively.
+- New decision records cover choices made during the rebuild: 0008 (menu JS), 0009 (redirects), 0010 (stats row kept; partly supersedes 0004), 0011 (check is the gate). 0001 and 0002 got small factual updates.
+- `docs/content-todo.md` was written in 06–08 and updated since.
+- `package.json` has `engines.node >= 20`.
+- No project skill, by the owner's call (2026-12-11).
+- The fresh-agent test edit was explained to the owner and left optional. It hasn't been run.

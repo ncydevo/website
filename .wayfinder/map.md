@@ -1,6 +1,6 @@
 # Map: ncydevo.org static site
 
-Charted 2026-12-11. The decisions behind it are in `charting-log.md`.
+Charted 2026-12-11. The decisions behind it are in `charting-log.md`. **All tickets done 2026-12-11.** Going live and the GitHub org/repo are next, outside this map.
 
 ## Destination
 
@@ -39,7 +39,7 @@ It's done when:
 | 09 | [Home page](tickets/09-home.md) | 04 | done |
 | 10 | [Redirects and 404](tickets/10-redirects-404.md) | 01 | done |
 | 11 | [Site checks](tickets/11-checks.md) | 01 | done |
-| 12 | [Handoff: docs, decisions, to-do list](tickets/12-handoff.md) | all | todo |
+| 12 | [Handoff: docs, decisions, to-do list](tickets/12-handoff.md) | all | done |
 
 06–08 can run in parallel, and so can 09–11.
 

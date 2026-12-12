@@ -1,69 +1,63 @@
 # NCYD website
 
-This is the static website for the National Center for Youth Development (NCYD) at https://ncydevo.org/. It replaces the old WordPress site, and Eleventy builds it into plain HTML and CSS that can be hosted anywhere.
-
-The site will be maintained by people who may not be developers, usually through an AI assistant. Keep changes simple and in the expected place, and run the checks after every change.
+The website of the National Center for Youth Development (https://ncydevo.org/). Eleventy builds it into plain HTML and CSS for any static host. Editors are usually not developers, and usually work through an AI assistant. Keep each change small, make it in the file this guide names, and finish every change with a passing `npm run check`.
 
 ## Commands
 
-- `npm install`: install dependencies once.
-- `npm start`: preview locally with live reload.
-- `npm run build`: build the site into `_site/`.
-- `npm run check`: build, then check the output. **Run this after every change.** It must pass. It explains problems in plain English and says which file to fix. It covers broken links, missing pages and photos, missing alt text, titles and descriptions, leftover theme placeholder text, the wrong tax ID, and links to old addresses. Its "Things to know" list (known content to-dos, unused photos) doesn't fail the check.
-- When you add a page, also add its address to `EXPECTED_PAGES` in `scripts/check.js`, so the check notices if it ever goes missing.
+- `npm install`: once, after cloning.
+- `npm start`: live preview at http://localhost:8080/ that reloads as you save.
+- `npm run check`: builds the site and checks it. **It must pass after every change.** When it fails, it says what's wrong and which file to fix. Its "Things to know" list doesn't fail the check.
 
-## Where things live
+## Common edits
 
-| What | Where |
-|------|-------|
-| Pages | `src/`, one file per page, at the same path as its URL. For example, `/support/donate/` is `src/support/donate.md`. |
-| Photos | `src/images/<page-name>/`. The build makes optimized versions; see `docs/sections.md`. |
-| Section templates (hero, text, gallery…) | `src/_includes/sections/` |
-| Shared Community / Identity / Purpose band | `src/_data/values.json` |
-| Shared Register / Volunteer / Donate / Coach / Sponsor band | `src/_data/actions.json` |
-| Board, staff and coaches (Leadership page) | `src/_data/team.json` |
-| Known content problems to fix | `docs/content-todo.md` |
-| Redirects from old addresses | `src/_data/redirects.json` (one list; builds both redirect pages and a `_redirects` file) |
-| "Page not found" page | `src/404.md` |
-| Organization facts (address, email, tax ID, social links) | `src/_data/site.json`. Change them here, never in a page. |
-| The menu (header navigation) | `src/_data/nav.json`. Add, remove or reorder items here; the header and phone menu update everywhere. |
-| Layouts and shared parts (header, footer) | `src/_includes/` (`layouts/` and `partials/`) |
-| CSS, JS, images, fonts | `src/assets/` |
-| Build config | `eleventy.config.js` |
-| Site checks | `scripts/check.js` |
-| Decisions and why | `docs/decisions/` |
-| Rebuild plan and tickets (until the rebuild is finished) | `.wayfinder/map.md` |
+Page files hold only content: words, photo paths and choices, written as settings at the top of the file. The shared templates handle the design. **`docs/sections.md` is the reference for page files**: the section types, their fields, photos and YAML pitfalls. Read it before editing a page.
 
-## Building or editing a page
+- **Change a page's words or photos:** open its page file. The path in `src/` matches the page's address: `/support/donate/` is `src/support/donate.md`, `/about-us/` is `src/about-us/index.md`, and the home page is `src/index.md`.
+- **Add a page:**
+  1. Copy `src/our-programs/youth-programs/parkyds.md` to the path that matches the new address.
+  2. Rewrite its content.
+  3. Add the address to `EXPECTED_PAGES` in `scripts/check.js`.
+  4. Add it to the menu if it belongs there.
+- **Change the menu:** `src/_data/nav.json`.
+- **Add a photo:**
+  1. Put it in `src/images/<page-name>/`.
+  2. Refer to it as `/images/<page-name>/<file>.jpg`.
+  3. Write `alt` text: one sentence saying what it shows.
+- **Board, staff and coaches** (Leadership page): `src/_data/team.json`, with portraits in `src/images/team/`.
+- **Organization facts** (address, email, tax ID 82-1248279, social links, registration portal): `src/_data/site.json`. That's the one place they're written.
+- **Shared bands** that appear on many pages. Edit the data file once and every page changes:
+  - Community / Identity / Purpose: `src/_data/values.json`
+  - Register / Volunteer / Donate / Coach / Sponsor: `src/_data/actions.json`
+  - the stats row: `src/_data/stats.json`
+- **Redirect an old address:** add `{ "from": "/old/", "to": "/new/" }` to `src/_data/redirects.json`.
+- **Known content problems** waiting for a fix, with the file for each: `docs/content-todo.md`. Remove an item once it's fixed.
 
-**Read `docs/sections.md` first.** In short:
+Link to pages by their full address with a final slash: `/about-us/volunteer/`. Contact happens by email links (`mailto:info@ncydevo.org`); the site has no forms.
 
-- An interior page is a Markdown file with `layout: layouts/interior.njk`, a `hero`, and a list of `sections` in its front matter. Each section's `type` (`text`, `split`, `cards`, `gallery`, `quote`, `faq` and others) picks a shared template.
-- To make a new page, copy `src/our-programs/youth-programs/parkyds.md`, which is the model page, and change the words and photos.
-- Pages hold content only: no HTML, no inline styles. If a page needs something the section types can't do, add a section type (see `docs/sections.md`) rather than a one-off.
+## How the site is built
 
-## Styling
+For changes beyond content. **Read `docs/decisions/` first**: each record explains a choice and why it was made. When you make a new choice about how the site works, add a record there.
 
-- All CSS is in `src/assets/css/main.css`. Colors, type sizes, spacing and the container width are design tokens (CSS custom properties) at the top of that file. Change a token, not individual rules, and don't hard-code colors in components.
-- Fonts are Archivo (everything) and Lexend (h1 only). They're self-hosted from `src/assets/fonts/`; licenses are alongside.
-- `/style-guide/` shows the type, colors and buttons. It isn't in the menu, and search engines are told not to index it.
-- Contrast: orange (`--color-accent`) is for backgrounds and decoration, with black text on it. For orange *text*, use `--color-accent-strong`. See `docs/decisions/0005-type-color-tokens.md`.
+- **Layouts:** `src/_includes/layouts/`. `base.njk` is the page shell. `interior.njk` is used by every page except the home page, which uses `home.njk`. Both render a page's `sections` list through `src/_includes/partials/sections.njk`.
+- **Section templates:** `src/_includes/sections/`, one file per section type. When a page needs something new, add a shared section type and document it in `docs/sections.md` (decision 0003).
+- **Header, menu and footer:** `src/_includes/partials/`. The menu's behavior is `src/assets/js/menu.js`, the site's only JavaScript. It must keep working by keyboard: Tab, Enter, Escape (0008).
+- **CSS:** `src/assets/css/main.css`, one file.
+  - Colors, type sizes, spacing and widths are tokens at the top. Build with tokens, so a design change is a one-line edit.
+  - Orange (`--color-accent`) takes black text. Orange text uses `--color-accent-strong` (0005).
+  - `/style-guide/` shows the type, colors and buttons.
+- **Images:** the build turns each `<img src="/images/…">` into small WebP and JPEG versions (0006). Use `eleventy:ignore` to skip one, as the logos do. Use `alt="" data-decorative` only when nearby text already says what the image shows.
+- **Markdown in templates:** the Markdown filter is async. Loop over anything that renders Markdown with `asyncEach`. A plain `for` silently drops its output.
+- **Build config:** `eleventy.config.js`. **Checks:** `scripts/check.js` (0011).
 
-## Redirects and going live
+## Deploying
 
-- To redirect an old address, add `{ "from": "/old/", "to": "/new/" }` to `src/_data/redirects.json`. The build makes a small redirect page at the old address, which works on any static host, and adds the rule to `_site/_redirects`.
-- Netlify and Cloudflare Pages read `_redirects` and do real 301 redirects. Other hosts ignore it and use the redirect pages. If the host uses a different format (for example `vercel.json` or `.htaccess`), generate it from the same `redirects.json` at go-live rather than keeping a second list.
-- Configure the host to serve `404.html` for missing pages (most do by default). `/about-us/gym-rentals/` must stay missing: gym rentals were discontinued (decision 0002).
+No host has been chosen yet. On any static host:
 
-## Rules
+- Build command: `npm run check`. It builds the site and refuses to deploy a broken one. Use Node 20 or newer.
+- Publish directory: `_site`.
+- Missing pages should show `404.html`; most hosts do this by default. `/about-us/gym-rentals/` stays missing on purpose (0002).
+- Redirects: Netlify and Cloudflare Pages use the generated `_site/_redirects`. Other hosts use the redirect pages the build makes. If a host needs another format, generate it from `src/_data/redirects.json` (0009).
 
-- URLs end with a trailing slash. Link to pages as `/about-us/volunteer/`, not `/about-us/volunteer`.
-- Every page except the home page uses the shared interior layout. Don't create one-off layouts. See `docs/decisions/0003-one-interior-layout.md`.
-- The only JavaScript is `src/assets/js/menu.js` (phone menu and dropdowns). The menu must keep working by keyboard: Tab, Enter and Escape.
-- Don't add a CMS, a JS framework or a search feature. See `docs/decisions/`.
-- Every image needs meaningful alt text.
-- Before you change how the site works, read `docs/decisions/`. If you make a new decision of that kind, add a record there.
+## History
 
-## Status
-
-The site is being rebuilt from the WordPress original. See `.wayfinder/map.md` for progress.
+The site was rebuilt from WordPress in December 2026. `.wayfinder/` holds that rebuild's plan and tickets, and is a record now, not a to-do list. `scripts/migration/` holds the scripts that pulled content and photos from the WordPress export. The export itself is in `reference/`, which isn't committed.

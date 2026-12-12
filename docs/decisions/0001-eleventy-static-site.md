@@ -3,7 +3,7 @@
 **Date:** 2026-12-11 · **Status:** Accepted
 
 ## Context
-The WordPress site was hard to lay out well and is being replaced. Future editors will probably be non-technical people working through AI prompts, not a CMS admin screen. The site has about 17 pages, no forms, no blog and no search.
+The WordPress site was hard to lay out well and is being replaced. Future editors will probably be non-technical people working through AI prompts, not a CMS admin screen. The site has 18 pages, no blog and no search. Its two contact forms became email links (0007).
 
 ## Decision
 - Build a static site with Eleventy (pinned in `package.json`).

@@ -1,6 +1,6 @@
 # 0004 Content cleanup during migration
 
-**Date:** 2026-12-11 · **Status:** Accepted
+**Date:** 2026-12-11 · **Status:** Accepted · Partly superseded by 0010 (the stats row)
 
 ## Decision
 - Drop all leftover theme placeholder content: the side panel (lorem ipsum, the New York address, the "+000" phone number, "07:00 - 22:00" hours), the footer link to the theme demo, and the theme's sample images.

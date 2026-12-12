@@ -8,7 +8,7 @@ Search engines and outside links already point at the WordPress URLs. The old si
 ## Decision
 - Every page keeps its WordPress path, with a trailing slash.
 - Internal links always use the canonical path.
-- Off-path variants that worked before get redirect stubs (ticket 10).
+- Off-path variants that worked before are redirected (how: 0009).
 - `/about-us/gym-rentals/` deliberately returns 404, because gym rentals have been discontinued.
 
 ## Consequences
