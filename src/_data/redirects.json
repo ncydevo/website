@@ -1,0 +1,7 @@
+[
+  { "from": "/story-mission/", "to": "/about-us/story-mission/" },
+  { "from": "/story-mission//leadership", "to": "/about-us/leadership/" },
+  { "from": "/our-approach", "to": "/our-approach/" },
+  { "from": "/our-programs/youth-programs//parkyds", "to": "/our-programs/youth-programs/parkyds/" },
+  { "from": "/volunteer/", "to": "/about-us/volunteer/" }
+]

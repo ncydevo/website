@@ -22,6 +22,8 @@ The site will be maintained by people who may not be developers, usually through
 | Shared Register / Volunteer / Donate / Coach / Sponsor band | `src/_data/actions.json` |
 | Board, staff and coaches (Leadership page) | `src/_data/team.json` |
 | Known content problems to fix | `docs/content-todo.md` |
+| Redirects from old addresses | `src/_data/redirects.json` (one list; builds both redirect pages and a `_redirects` file) |
+| "Page not found" page | `src/404.md` |
 | Organization facts (address, email, tax ID, social links) | `src/_data/site.json`. Change them here, never in a page. |
 | The menu (header navigation) | `src/_data/nav.json`. Add, remove or reorder items here; the header and phone menu update everywhere. |
 | Layouts and shared parts (header, footer) | `src/_includes/` (`layouts/` and `partials/`) |
@@ -45,6 +47,12 @@ The site will be maintained by people who may not be developers, usually through
 - Fonts are Archivo (everything) and Lexend (h1 only). They're self-hosted from `src/assets/fonts/`; licenses are alongside.
 - `/style-guide/` shows the type, colors and buttons. It isn't in the menu, and search engines are told not to index it.
 - Contrast: orange (`--color-accent`) is for backgrounds and decoration, with black text on it. For orange *text*, use `--color-accent-strong`. See `docs/decisions/0005-type-color-tokens.md`.
+
+## Redirects and going live
+
+- To redirect an old address, add `{ "from": "/old/", "to": "/new/" }` to `src/_data/redirects.json`. The build makes a small redirect page at the old address, which works on any static host, and adds the rule to `_site/_redirects`.
+- Netlify and Cloudflare Pages read `_redirects` and do real 301 redirects. Other hosts ignore it and use the redirect pages. If the host uses a different format (for example `vercel.json` or `.htaccess`), generate it from the same `redirects.json` at go-live rather than keeping a second list.
+- Configure the host to serve `404.html` for missing pages (most do by default). `/about-us/gym-rentals/` must stay missing: gym rentals were discontinued (decision 0002).
 
 ## Rules
 

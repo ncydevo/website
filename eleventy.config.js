@@ -1,5 +1,6 @@
 import { RenderPlugin } from "@11ty/eleventy";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import { readFileSync } from "node:fs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
@@ -19,6 +20,17 @@ export default function (eleventyConfig) {
   // Lets section templates render Markdown text from front matter:
   // {{ section.body | renderContent("md") }}
   eleventyConfig.addPlugin(RenderPlugin);
+
+  // Redirect pages for old addresses (src/_data/redirects.json). A static
+  // host already fixes a missing trailing slash or a doubled slash, so an
+  // old address only needs its own page if, once tidied that way, it's
+  // still different from where it should go.
+  eleventyConfig.addGlobalData("redirectStubs", () => {
+    const redirects = JSON.parse(readFileSync("src/_data/redirects.json", "utf8"));
+    return redirects
+      .map((r) => ({ ...r, path: (r.from.replace(/\/{2,}/g, "/") + "/").replace(/\/{2,}$/, "/") }))
+      .filter((r) => r.path !== r.to);
+  });
 
   // Current year, for the footer's © line.
   eleventyConfig.addGlobalData("year", new Date().getFullYear());

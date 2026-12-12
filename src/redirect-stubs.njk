@@ -1,0 +1,26 @@
+---
+# One small HTML page per old address in src/_data/redirects.json, sending
+# visitors (and search engines, via the canonical link) to the new address.
+# Works on any static host. Addresses the host already fixes by itself (a
+# missing trailing slash, a doubled slash) don't get a page; see
+# redirectStubs in eleventy.config.js.
+pagination:
+  data: redirectStubs
+  size: 1
+  alias: redirect
+permalink: "{{ redirect.path }}index.html"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moved – {{ site.shortName }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ site.url }}{{ redirect.to }}">
+  <meta http-equiv="refresh" content="0; url={{ redirect.to }}">
+</head>
+<body>
+  <p>This page has moved to <a href="{{ redirect.to }}">{{ site.url }}{{ redirect.to }}</a>.</p>
+</body>
+</html>

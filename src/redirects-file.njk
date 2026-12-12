@@ -1,0 +1,13 @@
+---
+# Native redirects for hosts that read a _redirects file (Netlify,
+# Cloudflare Pages). Other hosts ignore it. Generated from
+# src/_data/redirects.json (via redirectStubs in eleventy.config.js), so
+# there's still only one list to edit. Addresses that differ only by a
+# trailing or doubled slash are left out: those hosts already handle them,
+# and a rule for them would redirect to itself.
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+{% for r in redirectStubs -%}
+{{ r.path }} {{ r.to }} 301
+{% endfor %}
