@@ -572,6 +572,10 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .cards--4 .card__media img { aspect-ratio: 4 / 5; }
 .card__title { font-size: var(--text-h4); }
 .card .button-row { margin-top: auto; padding-top: var(--space-3); }
+/* A single card is centred and larger, so it doesn't sit alone on the left */
+.cards--single { grid-template-columns: 1fr !important; max-width: 48rem; margin-inline: auto; text-align: center; }
+.cards--single .card__media img { aspect-ratio: 16 / 9; }
+.cards--single .button-row { justify-content: center; }
 /* Icon cards (an item has `icon`), matching the old "Who We Serve": big black
    icon, title, plain label, grey text. */
 .cards--icons { row-gap: var(--space-8); column-gap: var(--space-7); }

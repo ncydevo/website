@@ -6,12 +6,12 @@
 <section class="section section--{{ section.background or 'grey' }}">
   <div class="container">
     {%- if section.heading %}
-    <h2 class="section__title">{{ section.heading }}</h2>
+    <h2 class="section__title{% if section.items | length == 1 %} section__title--center{% endif %}">{{ section.heading }}</h2>
     {%- endif %}
     {%- if section.intro %}
     <p class="section__intro">{{ section.intro }}</p>
     {%- endif %}
-    <ul class="cards cards--{{ section.columns or 3 }}{% if section.items[0].icon %} cards--icons{% endif %}" role="list">
+    <ul class="cards cards--{{ section.columns or 3 }}{% if section.items[0].icon %} cards--icons{% endif %}{% if section.items | length == 1 %} cards--single{% endif %}" role="list">
       {#- asyncEach: the Markdown filter is async (see layouts/interior.njk) #}
       {%- asyncEach item in section.items %}
       <li class="card">
