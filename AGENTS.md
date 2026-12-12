@@ -17,7 +17,8 @@ The site will be maintained by people who may not be developers, usually through
 |------|-------|
 | Pages | `src/`, one file per page, at the same path as its URL. For example, `/support/donate/` is `src/support/donate.md`. |
 | Organization facts (address, email, tax ID, social links) | `src/_data/site.json`. Change them here, never in a page. |
-| Layouts and shared parts (header, footer) | `src/_includes/` |
+| The menu (header navigation) | `src/_data/nav.json`. Add, remove or reorder items here; the header and phone menu update everywhere. |
+| Layouts and shared parts (header, footer) | `src/_includes/` (`layouts/` and `partials/`) |
 | CSS, JS, images, fonts | `src/assets/` |
 | Build config | `eleventy.config.js` |
 | Site checks | `scripts/check.js` |
@@ -35,6 +36,7 @@ The site will be maintained by people who may not be developers, usually through
 
 - URLs end with a trailing slash. Link to pages as `/about-us/volunteer/`, not `/about-us/volunteer`.
 - Every page except the home page uses the shared interior layout. Don't create one-off layouts. See `docs/decisions/0003-one-interior-layout.md`.
+- The only JavaScript is `src/assets/js/menu.js` (phone menu and dropdowns). The menu must keep working by keyboard: Tab, Enter and Escape.
 - Don't add a CMS, a JS framework or a search feature. See `docs/decisions/`.
 - Every image needs meaningful alt text.
 - Before you change how the site works, read `docs/decisions/`. If you make a new decision of that kind, add a record there.

@@ -7,14 +7,20 @@
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="/assets/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/assets/js/menu.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  {# Header and footer partials arrive in ticket 04. #}
+  {% include "partials/header.njk" %}
   <main id="main">
     {{ content | safe }}
   </main>
+  {% include "partials/footer.njk" %}
 </body>
 </html>

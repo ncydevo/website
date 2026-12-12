@@ -1,0 +1,40 @@
+[
+  { "title": "Home", "url": "/" },
+  {
+    "title": "About Us",
+    "url": "/about-us/",
+    "children": [
+      { "title": "Story & Mission", "url": "/about-us/story-mission/" },
+      { "title": "Our Approach", "url": "/our-approach/" },
+      { "title": "Community", "url": "/about-us/community/" },
+      { "title": "Leadership", "url": "/about-us/leadership/" },
+      { "title": "Our Founder", "url": "/about-us/our-founder/" }
+    ]
+  },
+  {
+    "title": "Our Programs",
+    "url": "/our-programs/",
+    "children": [
+      {
+        "title": "Youth Programs",
+        "url": "/our-programs/youth-programs/",
+        "children": [
+          { "title": "Devo Team", "url": "/our-programs/youth-programs/devo-team/" },
+          { "title": "ParkYDs", "url": "/our-programs/youth-programs/parkyds/" },
+          { "title": "Homeschool Homies", "url": "/our-programs/youth-programs/homeschool-homies/" }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Get Involved",
+    "url": "/support/",
+    "children": [
+      { "title": "Donate", "url": "/support/donate/" },
+      { "title": "Sponsor", "url": "/support/sponsor/" },
+      { "title": "Volunteer", "url": "/about-us/volunteer/" },
+      { "title": "Contact Us", "url": "/support/contact/" }
+    ]
+  },
+  { "title": "My NCYD Portal", "url": "https://reg.ncydevo.org/s/login/", "external": true }
+]

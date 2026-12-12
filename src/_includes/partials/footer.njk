@@ -1,0 +1,42 @@
+{#- Site footer. Facts (address, email, tax ID, social links) come from src/_data/site.json. -#}
+<footer class="site-footer">
+  <div class="site-footer__cols container">
+    <section aria-labelledby="footer-connect">
+      <h2 class="site-footer__heading" id="footer-connect">Connect With Our Community</h2>
+      <ul class="social">
+        <li>
+          <a href="{{ site.instagram }}">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            <span class="visually-hidden">Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ site.facebook }}">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>
+            <span class="visually-hidden">Facebook</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <div>
+      <p>{{ site.name }} is a 501(c)(3) nonprofit organization.<br>Federal Tax ID #{{ site.taxId }}</p>
+      <p>Donations are tax deductible as allowed by law. Please consult your tax professional.</p>
+    </div>
+
+    <section aria-labelledby="footer-reach">
+      <h2 class="site-footer__heading" id="footer-reach">Reach Us</h2>
+      <address>
+        <a href="{{ site.mapUrl }}">{{ site.address }}</a><br>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </address>
+    </section>
+  </div>
+
+  <div class="site-footer__bar">
+    <div class="site-footer__bar-inner container">
+      <a href="/"><img src="/assets/images/logo-footer.png" width="396" height="77" alt="{{ site.name }}, home"></a>
+      <p>&copy; {{ year }} {{ site.name }}, All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
