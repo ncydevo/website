@@ -9,7 +9,8 @@ The site will be maintained by people who may not be developers, usually through
 - `npm install`: install dependencies once.
 - `npm start`: preview locally with live reload.
 - `npm run build`: build the site into `_site/`.
-- `npm run check`: build, then check the output. **Run this after every change.** It must pass.
+- `npm run check`: build, then check the output. **Run this after every change.** It must pass. It explains problems in plain English and says which file to fix. It covers broken links, missing pages and photos, missing alt text, titles and descriptions, leftover theme placeholder text, the wrong tax ID, and links to old addresses. Its "Things to know" list (known content to-dos, unused photos) doesn't fail the check.
+- When you add a page, also add its address to `EXPECTED_PAGES` in `scripts/check.js`, so the check notices if it ever goes missing.
 
 ## Where things live
 

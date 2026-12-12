@@ -88,8 +88,14 @@ try {
 } catch (error) {
   const output = `${error.stdout || ""}\n${error.stderr || ""}`;
   console.log("✗ The site didn't build, so nothing else was checked.\n");
-  const file = output.match(/\(\.?\/?(src\/[^)\s]+)\)/)?.[1] || output.match(/(src\/[\w./-]+\.(?:md|njk|json))/)?.[1];
-  if (file) console.log(`  The problem is in: ${file}\n`);
+  // Prefer the page being built ("from ./src/…"), then any src/ file mentioned.
+  const file =
+    output.match(/from "\.\/(src\/[^"]+)"/)?.[1] ||
+    output.match(/template \.\/(src\/\S+)/)?.[1] ||
+    output.match(/data file \.\/(src\/\S+)/)?.[1] ||
+    output.match(/(src\/[\w./-]+\.(?:md|njk|json))/)?.[1];
+  const line = output.match(/YAMLException: .*\((\d+):\d+\)/)?.[1] || output.match(/\(line (\d+) column/)?.[1];
+  if (file) console.log(`  The problem is in: ${file}${line ? `, around line ${line}` : ""}\n`);
   if (/YAML|front matter|bad indentation|can not read|end of the stream|mapping/i.test(output)) {
     console.log("  Likely cause: the settings at the top of the page (between the --- lines) aren't");
     console.log("  laid out correctly. Check that:");
@@ -107,8 +113,10 @@ try {
   } else if (/JSON|Unexpected token/i.test(output)) {
     console.log("  Likely cause: a data file in src/_data/ has a typo, often a missing or extra comma or quote.");
   }
-  const lines = output.split("\n").filter((l) => /error|problem|\.md|\.njk|\.json|line \d/i.test(l)).slice(0, 8);
-  if (lines.length) console.log("\n  Technical details (for an AI assistant or developer):\n" + lines.map((l) => "    " + l.trim()).join("\n"));
+  const lines = [...new Set(output.split("\n").map((l) => l.replace(/^\[11ty\]\s*/, "").trim()))]
+    .filter((l) => l && !/^at |Fatal Error|^Problem writing|^Wrote \d|^Copied \d/.test(l))
+    .slice(0, 5);
+  if (lines.length) console.log("\n  Technical details (for an AI assistant or developer):\n" + lines.map((l) => "    " + l).join("\n"));
   process.exit(1);
 }
 
