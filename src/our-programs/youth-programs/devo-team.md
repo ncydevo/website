@@ -247,7 +247,4 @@ sections:
         answer: We operate on an age-based programming model where we group riders by age first and skill second. First, we ride with our community and focus on having fun, socializing, and working together to create a team of strong riders. We sometimes have riders who may level up based on their skill; this is discussed with the youth and coaches and is not always a guarantee.
       - question: I am interested in strength and/or mountain bike coaching. How do I do this?
         answer: Awesome! We’d love to get to know you, your background in coaching, and availability. Please email [info@nationalyouthdevelopment.org](mailto:director@ncydevo.org) and tell us that you’re interested in coaching. We will reach out about our coaching needs and training requirements.
-
-  - type: values
-  - type: actions
 ---

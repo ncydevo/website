@@ -46,7 +46,4 @@ sections:
         buttons:
           - text: Learn More and Register
             url: /our-programs/youth-programs/homeschool-homies/
-
-  - type: values
-  - type: actions
 ---

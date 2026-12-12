@@ -65,7 +65,4 @@ sections:
         alt: A teen tunes up a red kids’ bike at a bike repair event.
       - src: /images/community/img-4636.jpg
         alt: Volunteers pick up litter along a fence beside a bike trail.
-
-  - type: values
-  - type: actions
 ---

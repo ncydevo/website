@@ -38,6 +38,4 @@ sections:
         alt: Two young riders pedal down a leaf-covered trail in the fall.
       - src: /images/parkyds/gallery-04.jpg
         alt: A group of kids with their bikes gathers under a tree in a park.
-
-  - type: values
 ---

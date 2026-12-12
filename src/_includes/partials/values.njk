@@ -1,7 +1,7 @@
-{#- The shared "Community / Identity / Purpose" band, used on many pages.
-    It takes no fields: its words and photos are in src/_data/values.json,
+{#- The shared "Community / Identity / Purpose" band at the bottom of every
+    page (layouts/base.njk). Its words and photos are in src/_data/values.json,
     so changing them there changes every page. -#}
-<section class="section section--{{ section.background or 'white' }}">
+<section class="section section--white">
   <div class="container values">
     {%- for value in values %}
     <div class="values__item">

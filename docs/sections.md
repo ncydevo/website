@@ -32,7 +32,6 @@ sections:
     images:
       - src: /images/parkyds/gallery-01.jpg
         alt: What the photo shows.
-  - type: values
 ---
 ```
 
@@ -41,6 +40,8 @@ Indentation matters: use spaces, never tabs, and line items up exactly as above.
 Anything written below the closing `---` is shown as plain text right after the hero. That's handy for simple pages.
 
 **The home page** (`src/index.md`) uses `layout: layouts/home.njk`. Its hero is a full-width photo with big words: `hero.lines` (each on its own line), `hero.intro`, `hero.image` + `hero.alt` and `hero.buttons`. Below the hero, its `sections` work exactly like any other page's.
+
+**Every page ends the same way,** after its own sections: the Community / Identity / Purpose band, the black Register / Volunteer / Donate / Coach / Sponsor band, then the footer. The base layout adds them, so page files don't list them. Change their words, photos, links or icons in `src/_data/values.json` and `src/_data/actions.json` (icons: `src/_includes/icons/`).
 
 ## Section types
 
@@ -56,9 +57,7 @@ Anything written below the closing `---` is shown as plain text right after the 
 | `faq` | Questions that open to show their answer. | `heading`, `items` (each with `question` and `answer` (Markdown)) |
 | `team` | Portraits of people in one group. People without a photo show as a list of names. | `heading`, `group` (`Youth`, `Adult`, `Staff` or `Coach`), optional `image` + `alt`. The people are in `src/_data/team.json`. |
 | `logos` | A row of sponsor or partner logos. | `heading`, `items` (each with `name`, `image`, optional `url`) |
-| `values` | The shared Community / Identity / Purpose band with three shaped photos. | None. Its words and photos are in `src/_data/values.json`, and changing them there changes every page. |
 | `stats` | The shared black band of five big numbers with icons (trails, locations, years of coaching…). | None. The numbers, labels and icons are in `src/_data/stats.json`; the icons are white 74px PNGs in `src/assets/images/stats/`. |
-| `actions` | The shared black Register / Volunteer / Donate / Coach / Sponsor band, each an icon over its label. | None. The links and icon names are in `src/_data/actions.json`; the icons are in `src/_includes/icons/` (see its README). |
 
 **Buttons** (in `hero`, `text`, `split` and card items) are a list. Each has `text` and `url`, plus an optional `style`: `outline` (black border) or `accent` (blue). Without a style, the button is filled black.
 

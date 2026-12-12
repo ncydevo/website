@@ -56,6 +56,4 @@ sections:
         alt: A rider in an orange safety vest walks a bright green bike along a path.
       - src: /images/parkyds/gallery-13.jpg
         alt: A young rider in a pink helmet pedals along a dirt path through the trees.
-
-  - type: values
 ---

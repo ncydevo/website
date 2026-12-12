@@ -82,7 +82,4 @@ sections:
           Find out how NCYD has made a difference in the lives of youth.
 
           *Stories coming soon!*
-
-  - type: values
-  - type: actions
 ---

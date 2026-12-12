@@ -89,6 +89,4 @@ sections:
     buttons:
       - text: Learn About Our Approach
         url: /our-approach/
-
-  - type: actions
 ---

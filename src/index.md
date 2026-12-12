@@ -124,8 +124,6 @@ sections:
     image: /images/home/izzy.jpg
     alt: Two riders stand with their bikes at a stone wall overlooking a forested gorge.
 
-  - type: actions
-
   - type: split
     background: grey
     imagePosition: right

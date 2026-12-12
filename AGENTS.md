@@ -25,10 +25,10 @@ Page files hold only content: words, photo paths and choices, written as setting
   3. Write `alt` text: one sentence saying what it shows.
 - **Board, staff and coaches** (Leadership page): `src/_data/team.json`, with portraits in `src/images/team/`.
 - **Organization facts** (address, email, tax ID 82-1248279, social links, registration portal): `src/_data/site.json`. That's the one place they're written.
-- **Shared bands** that appear on many pages. Edit the data file once and every page changes:
-  - Community / Identity / Purpose: `src/_data/values.json`
-  - Register / Volunteer / Donate / Coach / Sponsor: `src/_data/actions.json`
-  - the stats row: `src/_data/stats.json`
+- **Shared bands.** Edit the data file once and every page changes:
+  - Community / Identity / Purpose: `src/_data/values.json`. On every page, added by `layouts/base.njk`.
+  - Register / Volunteer / Donate / Coach / Sponsor: `src/_data/actions.json`. On every page, after the band above.
+  - the stats row: `src/_data/stats.json`. Only on pages that list `type: stats`.
 - **Redirect an old address:** add `{ "from": "/old/", "to": "/new/" }` to `src/_data/redirects.json`.
 - **Known content problems** waiting for a fix, with the file for each: `docs/content-todo.md`. Remove an item once it's fixed.
 

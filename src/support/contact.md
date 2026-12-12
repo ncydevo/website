@@ -34,7 +34,4 @@ sections:
   - type: statement
     label: Our Mission
     text: Work with youth to build a community where they can find identity and purpose through the bicycle.
-
-  - type: values
-  - type: actions
 ---

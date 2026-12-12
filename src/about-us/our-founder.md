@@ -40,6 +40,4 @@ sections:
       **Now serving NCYD in an advisory role**, Bruce continues to be a fixture in the NCYD community as a mentor and a coach. Bruce currently serves as the Chief Business Development Officer for the Bike Instructor Certification Program (BICP), a national program leading bike instruction and accreditation for individuals, organizations, and institutions.
 
       Bruce and his wife, Lisa, live in Minneapolis with their son, Torsten. They enjoy going on adventures in the great outdoors, spending time with friends and family, and of course riding bikes!
-
-  - type: actions
 ---

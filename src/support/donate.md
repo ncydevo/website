@@ -61,7 +61,4 @@ sections:
         alt: A smiling rider holds up a certificate of completion.
       - src: /images/volunteer/unnamed-2.jpg
         alt: A large group of riders lines up with their bikes for a group ride.
-
-  - type: values
-  - type: actions
 ---

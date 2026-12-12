@@ -77,7 +77,4 @@ sections:
         alt: Five young riders stand together on a bluff above a river.
       - src: /images/get-involved/img-0170.jpg
         alt: Riders with race numbers wait at a start line.
-
-  - type: values
-  - type: actions
 ---

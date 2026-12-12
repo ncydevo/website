@@ -92,7 +92,4 @@ sections:
         alt: Riders and their bikes gather outside the NCYD building.
       - src: /images/volunteer/unnamed-2.jpg
         alt: A large group of riders lines up with their bikes for a group ride.
-
-  - type: values
-  - type: actions
 ---

@@ -21,6 +21,9 @@
   {% include "partials/header.njk" %}
   <main id="main">
     {{ content | safe }}
+    {#- Every page ends with the same two bands, then the footer. #}
+    {% include "partials/values.njk" %}
+    {% include "partials/actions.njk" %}
   </main>
   {% include "partials/footer.njk" %}
 </body>

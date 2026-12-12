@@ -60,6 +60,4 @@ sections:
             style: outline
 
   - type: stats
-
-  - type: actions
 ---
