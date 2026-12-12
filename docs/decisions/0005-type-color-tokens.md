@@ -1,6 +1,6 @@
 # 0005 Brand type and color tokens
 
-**Date:** 2026-12-11 · **Status:** Accepted
+**Date:** 2026-12-11 · **Status:** Accepted (colors superseded by 0013)
 
 ## Context
 The old site's look came from the Trekon theme. We read its computed styles from the live site (see `.wayfinder/design-reference.md`). It used Archivo and Lexend, black and off-white, and one orange accent, `#EF6F3F`.

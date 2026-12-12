@@ -43,7 +43,7 @@ For changes beyond content. **Read `docs/decisions/` first**: each record explai
 - **Header, menu and footer:** `src/_includes/partials/`. The menu's behavior is `src/assets/js/menu.js`, the site's only JavaScript. It must keep working by keyboard: Tab, Enter, Escape (0008).
 - **CSS:** `src/assets/css/main.css`, one file.
   - Colors, type sizes, spacing and widths are tokens at the top. Build with tokens, so a design change is a one-line edit.
-  - Orange (`--color-accent`) takes black text. Orange text uses `--color-accent-strong` (0005).
+  - Blue (`--color-accent`) takes black text. Blue text uses `--color-accent-strong` (0005, 0013).
   - `/style-guide/` shows the type, colors and buttons.
 - **Images:** the build turns each `<img src="/images/…">` into small WebP and JPEG versions (0006). Use `eleventy:ignore` to skip one, as the logos do. Use `alt="" data-decorative` only when nearby text already says what the image shows.
 - **Markdown in templates:** the Markdown filter is async. Loop over anything that renders Markdown with `asyncEach`. A plain `for` silently drops its output.

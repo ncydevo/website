@@ -43,15 +43,15 @@
   --color-surface: #fff;          /* white sections */
   --color-surface-alt: #ececec;   /* grey bands */
   --color-surface-strong: #ddd;   /* hero panel */
-  --color-accent: #ef6f3f;        /* NCYD orange: backgrounds and decoration */
-  --color-accent-text: #000;      /* text on orange (white fails contrast: 3:1) */
-  --color-accent-strong: #a83f17; /* orange for text and links (5.4:1 on the page bg) */
+  --color-accent: #6babe3;        /* NCYD blue: backgrounds and decoration */
+  --color-accent-text: #000;      /* text on blue (8.6:1; white fails at 2.5:1) */
+  --color-accent-strong: #24649b; /* blue for text and links (5.6:1 on the page bg) */
   --color-inverse-bg: #000;       /* footer, filled buttons */
   --color-inverse-text: #bbb;
   --color-inverse-heading: #fff;
   --color-rule: #c4c4c4;
   --color-rule-inverse: #3d3d3d;
-  --color-focus: #ef6f3f;
+  --color-focus: #24649b;         /* focus ring: 6.2:1 on white, 3.4:1 on black */
 
   /* Type */
   --font-body: "Archivo", system-ui, sans-serif;
@@ -353,7 +353,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
   color: var(--color-inverse-text);
   background: var(--color-inverse-bg);
 }
-.site-footer a:hover { color: var(--color-accent); } /* orange on black passes contrast (7:1) */
+.site-footer a:hover { color: var(--color-accent); } /* blue on black passes contrast (8.6:1) */
 .site-footer__cols {
   display: grid;
   gap: var(--space-7);
@@ -396,7 +396,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .section--white { background: var(--color-surface); }
 .section--grey { background: var(--color-surface-alt); }
 .section--page { background: var(--color-bg); }
-/* Dark (black) and accent (orange) bands. Text and buttons flip to stay readable. */
+/* Dark (black) and accent (blue) bands. Text and buttons flip to stay readable. */
 .section--dark { color: var(--color-inverse-heading); background: var(--color-inverse-bg); }
 .section--dark a:hover { color: var(--color-accent); }
 .section--dark .button { color: var(--color-text); background: #fff; border-color: #fff; }

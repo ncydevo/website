@@ -60,9 +60,9 @@ Anything written below the closing `---` is shown as plain text right after the 
 | `stats` | The shared black band of five big numbers with icons (trails, locations, years of coaching…). | None. The numbers, labels and icons are in `src/_data/stats.json`; the icons are white 74px PNGs in `src/assets/images/stats/`. |
 | `actions` | The shared Register / Volunteer / Donate / Coach / Sponsor band. | None. The links are in `src/_data/actions.json`. |
 
-**Buttons** (in `hero`, `text`, `split` and card items) are a list. Each has `text` and `url`, plus an optional `style`: `outline` (black border) or `accent` (orange). Without a style, the button is filled black.
+**Buttons** (in `hero`, `text`, `split` and card items) are a list. Each has `text` and `url`, plus an optional `style`: `outline` (black border) or `accent` (blue). Without a style, the button is filled black.
 
-**Backgrounds:** `white` (the default for most types), `grey`, `page` (the light page grey), `dark` (black, white text) or `accent` (NCYD orange, black text). Alternate them so neighboring sections stand apart.
+**Backgrounds:** `white` (the default for most types), `grey`, `page` (the light page grey), `dark` (black, white text) or `accent` (NCYD blue, black text). Alternate them so neighboring sections stand apart.
 
 **Quotes in YAML:** if a line of text starts with `*` or `"`, or contains `: ` (colon and space), put it in a `|` block (as `body` does above) or wrap it in double quotes, or the build will fail.
 
