@@ -1,10 +1,11 @@
 {#- Text section: heading on the left (it stays in view while you scroll),
     Markdown text on the right. Without a heading, the text is one column.
-    Fields: heading, body (Markdown), buttons, background (white | grey | page). -#}
+    Fields: heading, headingStyle (accent: a larger heading in brand blue), body (Markdown),
+    buttons, background (white | grey | page). -#}
 <section class="section section--{{ section.background or 'white' }}">
   <div class="container{% if section.heading %} section__split{% endif %}">
     {%- if section.heading %}
-    <h2 class="section__heading">{{ section.heading }}</h2>
+    <h2 class="section__heading{% if section.headingStyle == 'accent' %} section__heading--accent{% endif %}">{{ section.heading }}</h2>
     {%- endif %}
     <div class="prose">
       {%- if section.body %}

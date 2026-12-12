@@ -20,8 +20,11 @@ sections:
 
       > **NCYD Femme Definition:** A welcoming space centered on female identity and community. Our femme-only programs and events are open to individuals who identify as female, non-binary folks, allies, and anyone who wants to be part of a female-focused environment.
 
-      ## Devo Team Membership
-
+  - type: text
+    background: grey
+    heading: Devo Team Membership
+    headingStyle: accent
+    body: |
       Structured as an annual, application-based membership, our Devo Team offers a range of on- and off-bike programming, including femme-only options. We offer two different pathways for our youth riders, **NRTH DEVO** and **NRTH WERX**, both focusing equally on **character**, **leadership**, and **community stewardship**.
 
       **The Devo Team Membership Includes:**
