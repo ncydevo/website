@@ -29,5 +29,5 @@ sections:
     body: |
       Although our Devo Team is currently the only program that includes femme-only options, we promote and celebrate femme participation throughout our organization.
 
-      **NCYD Femme Definition:** A welcoming space centered on female identity and community. Our femme-only programs and events are open to individuals who identify as female, non-binary folks, allies, and anyone who wants to be part of a female-focused environment.
+      > **NCYD Femme Definition:** A welcoming space centered on female identity and community. Our femme-only programs and events are open to individuals who identify as female, non-binary folks, allies, and anyone who wants to be part of a female-focused environment.
 ---

@@ -3,7 +3,7 @@
 **Date:** 2026-12-11 · **Status:** Accepted (colors superseded by 0013)
 
 ## Context
-The old site's look came from the Trekon theme. We read its computed styles from the live site (see `.wayfinder/design-reference.md`). It used Archivo and Lexend, black and off-white, and one orange accent, `#EF6F3F`.
+We read the old site's computed styles from the live site. It used Archivo and Lexend, black and off-white, and one orange accent, `#EF6F3F`.
 
 ## Decision
 - Self-host Archivo and Lexend as variable WOFF2 files, Latin subset only (SIL OFL), copied from Fontsource. No Google Fonts requests, no runtime npm dependency.

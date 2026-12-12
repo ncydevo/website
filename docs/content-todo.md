@@ -20,6 +20,16 @@ These are known problems with the site's *content*, not its code. They were carr
   - The "Read our stories" cards on Our Approach and Community: `src/our-approach.md`, `src/about-us/community.md`.
   - The Story & Mission timeline's 2023 entry ("Sedona trip"): `src/about-us/story-mission.md`.
 - **Adult Programs: Coach Education and Training** has no link or details. The old "LEARN MORE AND REGISTER" button went nowhere.
+- **About Us hero** says "Your support is critical to our mission…", fundraising wording that's also the Sponsor hero's line: `src/about-us/index.md`.
+- **Volunteer page** ends with "What to know about giving", the donation list that's also on Donate: `src/about-us/volunteer.md`.
+- **Homeschool Homies ages disagree:** the home page says 5–18, while the Homeschool Homies page and Youth Programs say 5–11. Files: `src/index.md`, `src/our-programs/youth-programs/homeschool-homies.md`, `src/our-programs/youth-programs/index.md`.
+- **Femme Definition has two wordings.** The home page and Youth Programs say "This term is used to identify an inclusive, female-centered space…"; Devo Team, ParkYDs, Homeschool Homies and Adult Programs say "A welcoming space centered on female identity…". Pick one.
+- **Story & Mission timeline:** the 2022 entry says "Home School Homies" (elsewhere "Homeschool Homies"), and the 2025 entry has straight quotes around "Femme": `src/about-us/story-mission.md`.
+- **Devo Team:**
+  - The FAQ lists "In a nutshell, being a Devo member gets you the following:" as a question.
+  - The hero says "6th - 12th grade" with a hyphen; the home page uses "6th–12th".
+
+  File: `src/our-programs/youth-programs/devo-team.md`.
 
 ## Changed during the rebuild (for the record)
 

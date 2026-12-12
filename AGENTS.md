@@ -60,4 +60,4 @@ The code is on GitHub at `ncydevo/website` (branch `main`). Cloudflare Workers h
 
 ## History
 
-The site was rebuilt from WordPress in December 2026. `.wayfinder/` holds that rebuild's plan and tickets, and is a record now, not a to-do list. `scripts/migration/` holds the scripts that pulled content and photos from the WordPress export. The export itself is in `reference/`, which isn't committed.
+The site was rebuilt from WordPress in December 2026. `scripts/migration/` holds the scripts that pulled content and photos from the WordPress export. The export itself is in `reference/`, which isn't committed.

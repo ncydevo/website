@@ -323,7 +323,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
   .site-nav__item.is-active > a:hover { color: #fff; }
   .site-nav__item--portal > a { border: 2px solid var(--color-inverse-bg); border-radius: var(--radius); margin-left: var(--space-3); }
   .site-nav__item--portal > a:hover { color: #fff; background: var(--color-inverse-bg); }
-  .submenu-toggle { width: 1.5rem; height: 2.25rem; margin-left: calc(-1 * var(--space-1)); }
+  .submenu-toggle { width: 1.5rem; height: 2.25rem; margin-left: var(--space-1); }
 
   .site-nav__sub {
     position: absolute;
@@ -393,6 +393,13 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 /* 9. Page sections (interior layout)
    Templates: _includes/sections/ · How to use them: docs/sections.md */
 .section { padding-block: var(--section-pad); }
+/* Two neighbouring sections with the same background read as one band:
+   drop the second one's top padding so the gap isn't doubled. */
+.section--white + .section--white,
+.section--grey + .section--grey,
+.section--page + .section--page,
+.section--dark + .section--dark,
+.section--accent + .section--accent { padding-top: 0; }
 .section--white { background: var(--color-surface); }
 .section--grey { background: var(--color-surface-alt); }
 .section--page { background: var(--color-bg); }
@@ -416,6 +423,8 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .section--dark .eyebrow { color: var(--color-inverse-text); }
 .section__title { margin-bottom: var(--space-6); }
 .section .prose { max-width: 44rem; }
+/* a text section without a heading: centre its column */
+.section > .container > .prose:only-child { margin-inline: auto; }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .prose > .button-row { margin-top: var(--space-6); }
 
@@ -440,7 +449,10 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
     /* line the text up with the page content below */
     padding-inline: max(var(--gutter), calc(50vw - var(--container) / 2)) var(--space-8);
   }
-  .hero__media { aspect-ratio: auto; }
+  /* the photo fills the panel without setting its height, so a tall photo
+     doesn't make a tall hero */
+  .hero__media { position: relative; aspect-ratio: auto; }
+  .hero__media img { position: absolute; inset: 0; }
 }
 
 /* Text: sticky heading left, text right */
@@ -546,9 +558,13 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .cards--icons .card__label { margin-top: calc(-1 * var(--space-1)); font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .cards--icons .card__text { margin-top: var(--space-3); color: var(--color-text-muted); }
 /* Footnote box under a card grid, e.g. the femme definition */
-.cards__note { position: relative; margin-top: var(--space-8); padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + 1.75rem); background: var(--color-surface-strong); }
-.cards__note::before { content: "*"; position: absolute; left: var(--space-5); top: var(--space-4); font-size: 1.75rem; font-weight: 700; line-height: 1; }
+.cards__note, .prose blockquote { position: relative; padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + 1.75rem); background: var(--color-surface-strong); }
+.cards__note { margin-top: var(--space-8); }
+.cards__note::before, .prose blockquote::before { content: "*"; position: absolute; left: var(--space-5); top: var(--space-4); font-size: 1.75rem; font-weight: 700; line-height: 1; }
 .cards__note-title { margin-bottom: var(--space-2); font-size: 1rem; }
+/* In Markdown, a line starting with "> " becomes this note box; its opening
+   bold words sit on their own line as the title. */
+.prose blockquote p > strong:first-child { display: block; margin-bottom: var(--space-2); }
 
 /* Timeline */
 .timeline { padding: 0; list-style: none; }
