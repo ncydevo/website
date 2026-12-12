@@ -1,6 +1,6 @@
 # 0013 Blue accent replaces orange
 
-**Date:** 2026-12-12 · **Status:** Accepted
+**Date:** 2026-12-12 · **Status:** Accepted · Supersedes the colors in 0005
 
 ## Context
 The organization supplied a new brand blue, sampled from its partner logo artwork: `#6BABE3`. It replaces the old theme's orange (`#EF6F3F`) everywhere the accent appears: accent buttons (such as "Learn More" on the home page), button hovers, accent bands, link hovers and the header rule.
@@ -11,5 +11,3 @@ The organization supplied a new brand blue, sampled from its partner logo artwor
 - The focus ring uses the strong blue, since the light blue is too faint on white (2.5:1).
 - Only the token values changed. Templates and CSS rules still say `accent`, so a future color change is again a one-line edit.
 
-## Consequences
-Supersedes the orange values in 0005; its rules (black text on the accent, a darker shade for text) still hold.

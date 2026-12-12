@@ -12,5 +12,3 @@ Decision 0002 keeps the old addresses working. The host isn't chosen yet, and ho
 - Old addresses that differ from the real page only by a missing trailing slash or a doubled slash (such as `/our-approach`) get neither, because static hosts already fix those. A `_redirects` rule for them would redirect to itself on Netlify.
 - `/about-us/gym-rentals/` is deliberately not built (0002). `npm run check` fails if it reappears.
 
-## Consequences
-If the chosen host needs another format (`vercel.json`, `.htaccess`), generate it from `redirects.json` at go-live, so there's still one list.

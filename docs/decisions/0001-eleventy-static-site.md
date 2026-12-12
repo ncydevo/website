@@ -14,4 +14,3 @@ The WordPress site was hard to lay out well and is being replaced. Future editor
 ## Consequences
 - Content lives as files in the repo, and editors change it through an AI assistant or by hand.
 - The site deploys to any static host.
-- Adding a CMS later would need a new decision record.

@@ -21,4 +21,3 @@ Editors may not be developers. They need a single, trustworthy answer to "did my
 ## Consequences
 - New pages are added to `EXPECTED_PAGES` in `scripts/check.js`.
 - When a new kind of mistake turns up, add a check for it, with a plain-English message.
-- A deploy pipeline should run `npm run check`, not just `npm run build`.

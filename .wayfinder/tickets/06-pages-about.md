@@ -19,5 +19,5 @@ Every page in this section builds, passes `npm run check`, and matches the refer
 - The section_title plus background-image heroes were normalized to the standard split hero. Story & Mission's sticky-year script became a CSS-only `timeline`.
 - Leadership people live in `src/_data/team.json`. Officers come first, then alphabetical; WordPress had no order. Coaches are a list of names. Portraits have empty alt because the name sits beside each one.
 - Volunteer: the form became an email button (decision 0007). Tax ID fixed. "Adrenaline rush tour" (theme demo) title dropped.
-- Theme demo counters dropped from About Us and Story & Mission.
+- The stats row was dropped from About Us and Story & Mission, then restored (0010).
 - Checked in Chrome at 1440px (scaled iframe) and 390px. `npm run check` passes, every internal link resolves, and no non-trailing-slash links remain. Image import mapping: `scripts/migration/images.json`. Alt text was written from contact sheets.
