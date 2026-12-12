@@ -12,7 +12,7 @@
       {%- for person in team %}{% if person.group == section.group and person.photo %}
       <li class="team__person">
         {#- alt is empty on purpose: the name is right below the photo #}
-        <img src="{{ person.photo }}" alt="" sizes="(min-width: 64rem) 16rem, 45vw">
+        <img src="{{ person.photo }}" alt="" data-decorative sizes="(min-width: 64rem) 16rem, 45vw">
         <p class="team__name">{{ person.name }}</p>
         {%- if person.role %}<p class="team__role">{{ person.role }}</p>{% endif %}
       </li>

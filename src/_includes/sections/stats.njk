@@ -9,7 +9,7 @@
     {%- for stat in stats %}
     <li class="stats__item">
       {#- decorative: the label says what the number is #}
-      <img eleventy:ignore class="stats__icon" src="{{ stat.icon }}" alt="" width="37" height="37">
+      <img eleventy:ignore class="stats__icon" src="{{ stat.icon }}" alt="" data-decorative width="37" height="37">
       <span class="stats__number">{{ stat.number }}</span>
       <span class="stats__label">{{ stat.label }}</span>
     </li>

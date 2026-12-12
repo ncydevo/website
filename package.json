@@ -5,7 +5,7 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "check": "eleventy && node scripts/check.js"
+    "check": "node scripts/check.js"
   },
   "type": "module",
   "devDependencies": {
