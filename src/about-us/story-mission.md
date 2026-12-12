@@ -60,10 +60,8 @@ sections:
         text: The ParkYDs program comes to life, giving kids a safe space to ride and adventure via bike as the nation emerges from the pandemic.
       - year: "2022"
         text: |
-          NCYD moves into its current home base in south Minneapolis.
-
-          The Home School Homies program launches to reach homeschooled youth.
-
+          NCYD moves into its current home base in south Minneapolis.\
+          The Home School Homies program launches to reach homeschooled youth.\
           The first youth board members are elected.
       # TODO (content): the 2023 entry is a placeholder on the old site too. See content-todo.md.
       - year: "2023"
@@ -74,7 +72,7 @@ sections:
         text: |
           Raised over $8,000 to support programs specifically focused on increasing female, or those who identify as female, riders.
 
-          NCYD adopted using the term "Femme" to create a welcoming space centered on female identity and community. Open to anyone who identifies as female, non-binary folks, allies, and anyone who wants to be part of a female-focused environment.
+          NCYD adopted using the term “Femme” to create a welcoming space centered on female identity and community. Open to anyone who identifies as female, non-binary folks, allies, and anyone who wants to be part of a female-focused environment.
 
           NCYD hosts its first-ever Femme bikepacking trip in partnership with [Unruly Women](https://www.unrulywomen.org/).
 
