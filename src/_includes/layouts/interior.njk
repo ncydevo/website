@@ -3,7 +3,6 @@ layout: layouts/base.njk
 ---
 {#- The one layout for every page except the home page.
     A page is: a hero, then optional Markdown body, then its `sections` list.
-    Each section's `type` picks a template in _includes/sections/.
     The full list of section types and their fields: docs/sections.md -#}
 {% include "sections/hero.njk" %}
 
@@ -15,8 +14,4 @@ layout: layouts/base.njk
 </section>
 {%- endif %}
 
-{#- asyncEach, not for: sections render Markdown with an async filter, and
-    Nunjucks silently drops async output inside a plain for loop. #}
-{%- asyncEach section in sections %}
-{% include "sections/" + section.type + ".njk" %}
-{%- endeach %}
+{% include "partials/sections.njk" %}

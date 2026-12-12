@@ -507,7 +507,8 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
   letter-spacing: var(--tracking-heading);
   text-wrap: pretty;
 }
-.quote figcaption { margin-top: var(--space-5); color: var(--color-inverse-text); }
+.quote figcaption { margin-top: var(--space-5); color: var(--color-text-muted); }
+.section--dark .quote figcaption { color: var(--color-inverse-text); }
 .quote figcaption::before { content: "— "; }
 
 /* Statement */
@@ -526,10 +527,16 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 @media (min-width: 48rem) {
   .cards--2 { grid-template-columns: repeat(2, 1fr); }
   .cards--3 { grid-template-columns: repeat(3, 1fr); }
+  .cards--4 { grid-template-columns: repeat(2, 1fr); }
 }
+@media (min-width: 64rem) {
+  .cards--4 { grid-template-columns: repeat(4, 1fr); }
+}
+.card__label { margin-top: calc(-1 * var(--space-2)); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .card { display: flex; flex-direction: column; gap: var(--space-3); }
 .card__media { margin-bottom: var(--space-2); }
 .card__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.cards--4 .card__media img { aspect-ratio: 4 / 5; }
 .card__title { font-size: var(--text-h4); }
 .card .button-row { margin-top: auto; padding-top: var(--space-3); }
 
@@ -624,3 +631,50 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
   background: var(--color-inverse-bg);
 }
 .actions__link:hover { color: var(--color-accent-text) !important; background: var(--color-accent); }
+
+/* 10. Home page hero (layouts/home.njk): big words over a full-width photo */
+.home-hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(52rem, 88vh);
+  color: #fff;
+  background: var(--color-inverse-bg);
+  isolation: isolate;
+}
+.home-hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2; /* below the darkening layer */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+/* darken the photo behind the words so white text stays readable */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgb(0 0 0 / 0.65) 0%, rgb(0 0 0 / 0.35) 55%, rgb(0 0 0 / 0) 85%),
+    linear-gradient(to top, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0.2) 60%, rgb(0 0 0 / 0.1) 100%);
+}
+.home-hero__content { padding-block: var(--space-9) var(--section-pad); }
+.home-hero__title {
+  font-size: clamp(3rem, 1.5rem + 7vw, 7rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.home-hero__title span { display: block; }
+.home-hero__intro {
+  max-width: 40rem;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+  margin-top: var(--space-5);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+.home-hero .button-row { margin-top: var(--space-6); }
+.home-hero .button--outline { color: #fff; border-color: #fff; }
+.home-hero .button--outline:hover { color: var(--color-text); background: #fff; }

@@ -1,0 +1,7 @@
+{#- Renders a page's `sections` list. Each section's `type` picks a template
+    in _includes/sections/. Used by both layouts. Reference: docs/sections.md
+    asyncEach, not for: sections render Markdown with an async filter, and
+    Nunjucks silently drops async output inside a plain for loop. -#}
+{%- asyncEach section in sections %}
+{% include "sections/" + section.type + ".njk" %}
+{%- endeach %}

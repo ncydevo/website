@@ -1,0 +1,16 @@
+{#- Home page hero: big words over a full-width photo.
+    Front matter: hero.lines (each shown on its own line), hero.intro,
+    hero.image + hero.alt, hero.buttons. -#}
+<section class="home-hero">
+  <img class="home-hero__image" src="{{ hero.image }}" alt="{{ hero.alt }}" sizes="100vw" loading="eager" fetchpriority="high">
+  <div class="home-hero__content container">
+    <h1 class="home-hero__title">
+      {%- for line in hero.lines %}<span>{{ line }}</span>{% endfor -%}
+    </h1>
+    {%- if hero.intro %}
+    <p class="home-hero__intro">{{ hero.intro }}</p>
+    {%- endif %}
+    {%- set buttons = hero.buttons %}
+    {% include "sections/_buttons.njk" %}
+  </div>
+</section>

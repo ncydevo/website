@@ -1,6 +1,6 @@
 {#- Cards: a grid of short items, each with an optional photo and buttons.
-    Fields: heading, intro, columns (2 | 3, default 3), background (default grey),
-    items: title, text (Markdown), image + alt (optional), buttons (optional). -#}
+    Fields: heading, intro, columns (2 | 3 | 4, default 3), background (default grey),
+    items: title, label (small line under the title, e.g. ages), text (Markdown), image + alt (optional), buttons (optional). -#}
 <section class="section section--{{ section.background or 'grey' }}">
   <div class="container">
     {%- if section.heading %}
@@ -17,6 +17,9 @@
         <div class="card__media"><img src="{{ item.image }}" alt="{{ item.alt }}" sizes="(min-width: 64rem) 30rem, 100vw"></div>
         {%- endif %}
         <h3 class="card__title">{{ item.title }}</h3>
+        {%- if item.label %}
+        <p class="card__label">{{ item.label }}</p>
+        {%- endif %}
         {%- if item.text %}
         <div class="card__text prose">{{ item.text | renderContent("md") | safe }}</div>
         {%- endif %}

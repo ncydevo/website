@@ -36,7 +36,7 @@ It's done when:
 | 06 | [Interior pages: About section](tickets/06-pages-about.md) | 05 | done |
 | 07 | [Interior pages: Programs section](tickets/07-pages-programs.md) | 05 | done |
 | 08 | [Interior pages: Get Involved section](tickets/08-pages-get-involved.md) | 05 | done |
-| 09 | [Home page](tickets/09-home.md) | 04 | todo |
+| 09 | [Home page](tickets/09-home.md) | 04 | done |
 | 10 | [Redirects and 404](tickets/10-redirects-404.md) | 01 | todo |
 | 11 | [Site checks](tickets/11-checks.md) | 01 | todo |
 | 12 | [Handoff: docs, decisions, to-do list](tickets/12-handoff.md) | all | todo |

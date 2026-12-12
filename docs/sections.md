@@ -40,6 +40,8 @@ Indentation matters: use spaces, never tabs, and line items up exactly as above.
 
 Anything written below the closing `---` is shown as plain text right after the hero. That's handy for simple pages.
 
+**The home page** (`src/index.md`) uses `layout: layouts/home.njk`. Its hero is a full-width photo with big words: `hero.lines` (each on its own line), `hero.intro`, `hero.image` + `hero.alt` and `hero.buttons`. Below the hero, its `sections` work exactly like any other page's.
+
 ## Section types
 
 | `type` | What it looks like | Fields |
