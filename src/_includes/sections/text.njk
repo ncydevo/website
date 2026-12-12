@@ -3,7 +3,8 @@
     With only a heading (no body or buttons), it's a heading band that
     introduces the sections after it.
     Fields: heading, headingStyle (accent: a larger heading in brand blue), body (Markdown),
-    buttons, background (white | grey | page). -#}
+    buttons, background (white | grey | page),
+    icon (optional: a small black PNG shown above each #### heading in the body, with a line between items). -#}
 <section class="section section--{{ section.background or 'white' }}">
   {%- if section.heading and not section.body and not section.buttons %}
   <div class="container">
@@ -15,7 +16,9 @@
     <h2 class="section__heading{% if section.headingStyle == 'accent' %} section__heading--accent{% endif %}">{{ section.heading }}</h2>
     {%- endif %}
     <div class="prose">
-      {%- if section.body %}
+      {%- if section.body and section.icon %}
+      {{ section.body | renderContent("md") | replace("<h4>", '<div class="prose__icon"><img eleventy:ignore src="' + section.icon + '" alt="" data-decorative width="40" height="40"></div><h4>') | safe }}
+      {%- elif section.body %}
       {{ section.body | renderContent("md") | safe }}
       {%- endif %}
       {%- set buttons = section.buttons %}

@@ -12,6 +12,7 @@ hero:
 sections:
   - type: text
     heading: We empower youth.
+    icon: /assets/images/serve/carabiner.png
     body: |
       #### Confidence
 
@@ -29,6 +30,7 @@ sections:
 
   - type: text
     heading: We follow a long-term youth development model.
+    icon: /assets/images/serve/carabiner.png
     body: |
       #### Competence
 
@@ -47,6 +49,7 @@ sections:
 
   - type: text
     heading: We focus on community.
+    icon: /assets/images/serve/carabiner.png
     body: |
       #### Contribution
 
