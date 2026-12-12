@@ -441,6 +441,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
   align-self: center;
   padding: var(--space-8) var(--gutter);
 }
+.hero__subtitle { margin-top: var(--space-2); font-weight: 700; }
 .hero__text .lead { max-width: 36rem; margin-top: var(--space-5); }
 .hero__text .button-row { margin-top: var(--space-6); }
 .hero__media { aspect-ratio: 4 / 3; }

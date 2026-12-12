@@ -4,7 +4,8 @@ title: Community
 description: The NCYD community gives back to the Twin Cities through outreach, trail stewardship, bike maintenance, coaching and more.
 
 hero:
-  title: Building Up One Another (and sometimes bikes)
+  title: Building Up One Another
+  subtitle: (and sometimes bikes)
   intro: The NCYD community is our youth, the parents and volunteers who support us, and the partners who enable us to live out our mission, vision, and values.
   image: /images/community/img-4904-1.jpg
   alt: A volunteer and a group of teens work on bikes at a repair stand.
