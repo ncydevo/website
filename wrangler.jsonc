@@ -3,6 +3,12 @@
 {
   "name": "ncydevo",
   "compatibility_date": "2026-11-20",
+  // Serve the site at ncydevo.<account>.workers.dev. Written here so a deploy
+  // can't switch it off. (Once ncydevo.org is live it's fine to keep: every
+  // page's canonical link points search engines at ncydevo.org.)
+  "workers_dev": true,
+  // No public preview addresses for unreleased versions.
+  "preview_urls": false,
   "assets": {
     "directory": "./_site",
     // Missing pages get the branded 404 page, with a 404 status.
