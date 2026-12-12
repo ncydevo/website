@@ -1,0 +1,17 @@
+{#- Photo gallery: a row of square photos you can swipe or scroll sideways.
+    Fields: heading (optional), label (what the photos show, for screen
+    readers), images (list of src + alt), background (default grey). -#}
+<section class="section section--{{ section.background or 'grey' }}">
+  <div class="container">
+    {%- if section.heading %}
+    <h2 class="section__title">{{ section.heading }}</h2>
+    {%- endif %}
+    <div class="gallery" role="region" tabindex="0" aria-label="{{ section.label or section.heading or 'Photo gallery' }} (scrolls sideways)">
+      <ul role="list">
+        {%- for image in section.images %}
+        <li><img src="{{ image.src }}" alt="{{ image.alt }}" sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 36vw, 80vw"></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

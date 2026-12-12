@@ -1,0 +1,15 @@
+{#- Text section: heading on the left (it stays in view while you scroll),
+    Markdown text on the right. Without a heading, the text is one column.
+    Fields: heading, body (Markdown), buttons, background (white | grey | page). -#}
+<section class="section section--{{ section.background or 'white' }}">
+  <div class="container{% if section.heading %} section__split{% endif %}">
+    {%- if section.heading %}
+    <h2 class="section__heading">{{ section.heading }}</h2>
+    {%- endif %}
+    <div class="prose">
+      {{ section.body | renderContent("md") | safe }}
+      {%- set buttons = section.buttons %}
+      {% include "sections/_buttons.njk" %}
+    </div>
+  </div>
+</section>

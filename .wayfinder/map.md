@@ -32,7 +32,7 @@ It's done when:
 | 02 | [Capture the live site as reference](tickets/02-capture-reference.md) | — | done |
 | 03 | [Design tokens, fonts, base CSS](tickets/03-design-tokens.md) | 01, 02 | done |
 | 04 | [Site chrome: header, mobile menu, footer](tickets/04-chrome.md) | 03 | done |
-| 05 | [Interior layout via the ParkYDs page](tickets/05-interior-layout.md) | 04 | todo |
+| 05 | [Interior layout via the ParkYDs page](tickets/05-interior-layout.md) | 04 | done |
 | 06 | [Interior pages: About section](tickets/06-pages-about.md) | 05 | todo |
 | 07 | [Interior pages: Programs section](tickets/07-pages-programs.md) | 05 | todo |
 | 08 | [Interior pages: Get Involved section](tickets/08-pages-get-involved.md) | 05 | todo |

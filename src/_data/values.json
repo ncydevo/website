@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Community",
+    "text": "Our community is our youth, the parents and volunteers who support us, and the partners who enable us to live out our mission, vision, and values.",
+    "image": "/images/shared/community.jpg",
+    "alt": "NCYD riders, coaches and families pose together in front of the NCYD trailer.",
+    "shape": "circle"
+  },
+  {
+    "title": "Identity",
+    "text": "We provide a safe space in which our youth can grow through cycling.",
+    "image": "/images/shared/identity.jpg",
+    "alt": "A rider lifts their front wheel over a rock on a lakeside trail.",
+    "shape": "circles"
+  },
+  {
+    "title": "Purpose",
+    "text": "It’s about more than riding bikes. It’s about helping our youth build a community for life.",
+    "image": "/images/shared/purpose.jpg",
+    "alt": "Two riders take a break at a picnic table overlooking a lake.",
+    "shape": "triangle"
+  }
+]

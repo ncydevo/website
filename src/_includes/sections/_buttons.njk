@@ -1,0 +1,9 @@
+{#- A row of buttons. Set `buttons` before including. Each button:
+    text, url, and optional style: outline | accent (default is filled black). -#}
+{%- if buttons %}
+<p class="button-row">
+  {%- for button in buttons %}
+  <a class="button{% if button.style %} button--{{ button.style }}{% endif %}" href="{{ button.url }}">{{ button.text }}</a>
+  {%- endfor %}
+</p>
+{%- endif %}

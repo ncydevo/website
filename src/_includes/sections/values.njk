@@ -1,0 +1,16 @@
+{#- The shared "Community / Identity / Purpose" band, used on many pages.
+    It takes no fields: its words and photos are in src/_data/values.json,
+    so changing them there changes every page. -#}
+<section class="section section--{{ section.background or 'white' }}">
+  <div class="container values">
+    {%- for value in values %}
+    <div class="values__item">
+      <div class="values__media values__media--{{ value.shape }}">
+        <img src="{{ value.image }}" alt="{{ value.alt }}" sizes="(min-width: 48rem) 22rem, 80vw">
+      </div>
+      <h2 class="values__title">{{ value.title }}</h2>
+      <p>{{ value.text }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

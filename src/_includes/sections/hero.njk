@@ -1,0 +1,18 @@
+{#- Page hero: big heading and intro on a grey panel, photo on the right.
+    Front matter: hero.title (defaults to the page title), hero.intro,
+    hero.image + hero.alt (optional), hero.buttons (optional). -#}
+<section class="hero{% if not hero.image %} hero--no-image{% endif %}">
+  <div class="hero__text">
+    <h1>{{ hero.title or title }}</h1>
+    {%- if hero.intro %}
+    <p class="lead">{{ hero.intro }}</p>
+    {%- endif %}
+    {%- set buttons = hero.buttons %}
+    {% include "sections/_buttons.njk" %}
+  </div>
+  {%- if hero.image %}
+  <div class="hero__media">
+    <img src="{{ hero.image }}" alt="{{ hero.alt }}" sizes="(min-width: 64rem) 50vw, 100vw" loading="eager" fetchpriority="high">
+  </div>
+  {%- endif %}
+</section>
