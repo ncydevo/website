@@ -58,7 +58,7 @@ Anything written below the closing `---` is shown as plain text right after the 
 | `logos` | A row of sponsor or partner logos. | `heading`, `items` (each with `name`, `image`, optional `url`) |
 | `values` | The shared Community / Identity / Purpose band with three shaped photos. | None. Its words and photos are in `src/_data/values.json`, and changing them there changes every page. |
 | `stats` | The shared black band of five big numbers with icons (trails, locations, years of coaching…). | None. The numbers, labels and icons are in `src/_data/stats.json`; the icons are white 74px PNGs in `src/assets/images/stats/`. |
-| `actions` | The shared Register / Volunteer / Donate / Coach / Sponsor band. | None. The links are in `src/_data/actions.json`. |
+| `actions` | The shared black Register / Volunteer / Donate / Coach / Sponsor band, each an icon over its label. | None. The links and icon names are in `src/_data/actions.json`; the icons are in `src/_includes/icons/` (see its README). |
 
 **Buttons** (in `hero`, `text`, `split` and card items) are a list. Each has `text` and `url`, plus an optional `style`: `outline` (black border) or `accent` (blue). Without a style, the button is filled black.
 

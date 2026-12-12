@@ -1,13 +1,16 @@
 {#- The shared "Register / Volunteer / Donate / Coach / Sponsor" band shown
-    near the bottom of many pages. It takes no fields: edit the links in
-    src/_data/actions.json and every page changes. -#}
-<section class="section actions">
-  <div class="container">
-    <h2 class="visually-hidden">Ways to get involved</h2>
-    <ul class="actions__list" role="list">
-      {%- for action in actions %}
-      <li><a class="actions__link" href="{{ action.url }}">{{ action.title }}<span aria-hidden="true"> →</span></a></li>
-      {%- endfor %}
-    </ul>
-  </div>
+    near the bottom of many pages, matching the old site: a full-width black
+    band of five columns, each a big icon over its label. It takes no fields:
+    edit the links and icons in src/_data/actions.json and every page changes.
+    Icons live in src/_includes/icons/. -#}
+<section class="actions">
+  <h2 class="visually-hidden">Ways to get involved</h2>
+  <ul class="actions__list" role="list">
+    {%- for action in actions %}
+    <li><a class="actions__link" href="{{ action.url }}">
+      {%- if action.icon %}<span class="actions__icon" aria-hidden="true">{% include "icons/" + action.icon + ".svg" %}</span>{% endif -%}
+      <span class="actions__label">{{ action.title }}</span>
+    </a></li>
+    {%- endfor %}
+  </ul>
 </section>

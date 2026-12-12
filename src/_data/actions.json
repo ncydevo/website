@@ -1,22 +1,27 @@
 [
   {
     "title": "Register",
-    "url": "https://reg.ncydevo.org/s/login/"
+    "url": "https://reg.ncydevo.org/s/login/",
+    "icon": "user-circle"
   },
   {
     "title": "Volunteer",
-    "url": "/about-us/volunteer/"
+    "url": "/about-us/volunteer/",
+    "icon": "heart"
   },
   {
     "title": "Donate",
-    "url": "/support/donate/"
+    "url": "/support/donate/",
+    "icon": "hand-heart"
   },
   {
     "title": "Coach",
-    "url": "/our-programs/adult-programs/"
+    "url": "/our-programs/adult-programs/",
+    "icon": "megaphone"
   },
   {
     "title": "Sponsor",
-    "url": "/support/sponsor/"
+    "url": "/support/sponsor/",
+    "icon": "star"
   }
 ]

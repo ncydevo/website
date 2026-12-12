@@ -655,27 +655,38 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 }
 .logos img { width: auto; max-width: 10rem; max-height: 6rem; object-fit: contain; }
 
-/* Actions band: Register / Volunteer / Donate / Coach / Sponsor */
-.actions { padding-block: var(--space-7); background: var(--color-bg); }
-/* light band between the black stats row and the black footer; the tiles stay black */
+/* Actions band: Register / Volunteer / Donate / Coach / Sponsor, matching the
+   old site: full-width black, columns split by grey lines like the stats row,
+   a big white icon over each label. */
+.actions { color: #fff; background: var(--color-inverse-bg); border-bottom: 2px solid var(--color-rule-inverse); }
 .actions__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: 1px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--color-rule-inverse);
-  border: 1px solid var(--color-rule-inverse);
+  background: var(--color-rule-inverse); /* shows through the gaps as the dividing lines */
 }
+@media (min-width: 48rem) { .actions__list { grid-template-columns: repeat(5, 1fr); } }
+/* odd count on phones: the last tile spans both columns */
+@media (max-width: 47.999rem) { .actions__list li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .actions__link {
-  display: block;
-  padding: var(--space-6) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-8) var(--space-4);
+  color: #fff;
   font-size: var(--text-h4);
   font-weight: 700;
-  color: #fff;
+  text-align: center;
   text-decoration: none;
   background: var(--color-inverse-bg);
 }
+@media (min-width: 64rem) { .actions__link { padding-block: var(--space-9); } }
+.actions__icon svg { display: block; width: 4.5rem; height: 4.5rem; }
 .actions__link:hover { color: var(--color-accent-text) !important; background: var(--color-accent); }
 
 /* 10. Home page hero (layouts/home.njk): big words over a full-width photo */
