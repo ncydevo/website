@@ -22,7 +22,7 @@ sections:
       To learn more or get involved, contact [info@ncydevo.org](mailto:info@ncydevo.org).
 
   - type: quote
-    quote: NCYD brings so many different people that love to ride bikes together—I've been able to meet so many people from all around the state with different backgrounds.
+    quote: NCYD brings so many different people that love to ride bikes together—I’ve been able to meet so many people from all around the state with different backgrounds.
     name: Laila, 17
     image: /images/community/img-6346.jpg
     alt: Four teen riders in helmets and a safety vest smile together.
@@ -30,12 +30,14 @@ sections:
   - type: cards
     items:
       - title: Have you heard?
+        icon: /assets/images/serve/carabiner.png
         text: Get the scoop on what’s happening within the NCYD community.
         buttons:
           - text: Get the Latest
             url: https://us5.campaign-archive.com/home/?u=c46e0ccbe80fd1d90bc856443&id=b0e43b0193
             style: outline
       - title: Join NCYD.
+        icon: /assets/images/serve/rider.png
         text: NCYD offers age-based programming for youth as well as programming for adults in our community.
         buttons:
           - text: Learn More
@@ -43,6 +45,7 @@ sections:
             style: outline
       # TODO (content): stories are "coming soon" on the old site too. See content-todo.md.
       - title: Read our stories.
+        icon: /assets/images/serve/backpack.png
         text: |
           Find out how NCYD has made a difference in the lives of youth.
 
