@@ -11,6 +11,7 @@ hero:
 
 sections:
   - type: text
+    rules: true
     heading: We empower youth.
     icon: /assets/images/serve/carabiner.png
     body: |
@@ -29,6 +30,7 @@ sections:
     alt: Riders roll their bikes toward the start area of a race.
 
   - type: text
+    rules: true
     heading: We follow a long-term youth development model.
     icon: /assets/images/serve/carabiner.png
     body: |
@@ -48,6 +50,7 @@ sections:
     alt: A group of teen girls stands together, holding treats.
 
   - type: text
+    rules: true
     heading: We focus on community.
     icon: /assets/images/serve/carabiner.png
     body: |

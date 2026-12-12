@@ -12,6 +12,7 @@ hero:
 sections:
   - type: text
     heading: Get involved
+    icon: /assets/images/serve/carabiner.png
     body: |
       We’re always looking for volunteers who are stoked about empowering youth through cycling. Some of the ways in which you can join our community as a volunteer include:
 
