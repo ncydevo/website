@@ -22,7 +22,7 @@ sections:
       We are committed to ensuring all of our youth feel a sense of safety, structure, and belonging. Our goal is to give kids a foundation from which they can develop positive bonds with one another and social institutions.
 
   - type: quote
-    quote: I feel like NCYD really gives us the freedom and community that we wouldn't have anywhere else.
+    quote: I feel like NCYD really gives us the freedom and community that we wouldn’t have anywhere else.
     name: Izzy, 17
     image: /images/approach/lutsen6.jpg
     alt: Riders roll their bikes toward the start area of a race.
@@ -57,7 +57,7 @@ sections:
       The ways in which we show up for our community include signing up for trail work, volunteering for events, and engaging in social justice initiatives, to name a few. Our youth know firsthand what it means to have sympathy and empathy for our neighbors.
 
   - type: quote
-    quote: I like the community that NCYD has fostered. I've been on the team for a really long time, starting in middle school through all of high school. I get to keep seeing those kids over and over again!
+    quote: I like the community that NCYD has fostered. I’ve been on the team for a really long time, starting in middle school through all of high school. I get to keep seeing those kids over and over again!
     name: Andrew, 17
     image: /images/approach/image-80.jpg
     alt: A rider climbs over rocks on a mountain bike course.
@@ -65,12 +65,14 @@ sections:
   - type: cards
     items:
       - title: Have you heard?
+        icon: /assets/images/serve/carabiner.png
         text: Get the scoop on what’s happening within the NCYD community.
         buttons:
           - text: Get the Latest
             url: https://us5.campaign-archive.com/home/?u=c46e0ccbe80fd1d90bc856443&id=b0e43b0193
             style: outline
       - title: Learn more
+        icon: /assets/images/serve/rider.png
         text: Check out NCYD programs for youth and adults in our community.
         buttons:
           - text: Our Programs
@@ -78,6 +80,7 @@ sections:
             style: outline
       # TODO (content): stories are "coming soon" on the old site too. See content-todo.md.
       - title: Read our stories.
+        icon: /assets/images/serve/backpack.png
         text: |
           Find out how NCYD has made a difference in the lives of youth.
 
