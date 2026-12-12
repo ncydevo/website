@@ -1,21 +1,15 @@
 [
   {
-    "name": "Sam Arneson",
-    "role": "Youth Board Member",
-    "group": "Youth",
-    "photo": "/images/team/sam-arneson.jpg"
-  },
-  {
     "name": "Allison Claydon",
     "role": "Youth Board Member",
     "group": "Youth",
     "photo": "/images/team/allison-claydon.jpg"
   },
   {
-    "name": "Haley Honmyhr",
+    "name": "Arnav Singh",
     "role": "Youth Board Member",
     "group": "Youth",
-    "photo": "/images/team/haley-honmyhr.jpg"
+    "photo": "/images/team/arnav-singh.jpg"
   },
   {
     "name": "Eric Oien",
@@ -24,22 +18,16 @@
     "photo": "/images/team/eric-oien.jpg"
   },
   {
-    "name": "Max Oien",
+    "name": "Haley Honmyhr",
     "role": "Youth Board Member",
     "group": "Youth",
-    "photo": "/images/team/max-oien.jpg"
+    "photo": "/images/team/haley-honmyhr.jpg"
   },
   {
-    "name": "Penny Rients",
-    "role": "Youth Board Member",
+    "name": "Isaac Trachtenberg",
+    "role": "Communications",
     "group": "Youth",
-    "photo": "/images/team/placeholder.jpg"
-  },
-  {
-    "name": "Arnav Singh",
-    "role": "Youth Board Member",
-    "group": "Youth",
-    "photo": "/images/team/arnav-singh.jpg"
+    "photo": "/images/team/isaac-trachtenberg.jpg"
   },
   {
     "name": "Maeve Thatcher",
@@ -54,22 +42,22 @@
     "photo": "/images/team/maverick-tiller.jpg"
   },
   {
-    "name": "Isaac Trachtenberg",
-    "role": "Communications",
+    "name": "Max Oien",
+    "role": "Youth Board Member",
     "group": "Youth",
-    "photo": "/images/team/isaac-trachtenberg.jpg"
+    "photo": "/images/team/max-oien.jpg"
   },
   {
-    "name": "Carlos Villalpando",
-    "role": "Board Chair",
-    "group": "Adult",
-    "photo": "/images/team/carlos-villalpando.jpg"
+    "name": "Penny Rients",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/placeholder.jpg"
   },
   {
-    "name": "CJ Harayda",
-    "role": "Board Secretary",
-    "group": "Adult",
-    "photo": "/images/team/cj-harayda.jpg"
+    "name": "Sam Arneson",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/sam-arneson.jpg"
   },
   {
     "name": "Adam Trachtenberg",
@@ -78,22 +66,10 @@
     "photo": "/images/team/adam-trachtenberg.jpg"
   },
   {
-    "name": "Ryan Arneson",
-    "role": "Board Member",
+    "name": "Carlos Villalpando",
+    "role": "Board Chair",
     "group": "Adult",
-    "photo": "/images/team/ryan-arneson.jpg"
-  },
-  {
-    "name": "Christina Fanola",
-    "role": "Board Member",
-    "group": "Adult",
-    "photo": "/images/team/placeholder.jpg"
-  },
-  {
-    "name": "Dan Lind",
-    "role": "Board Member",
-    "group": "Adult",
-    "photo": "/images/team/placeholder.jpg"
+    "photo": "/images/team/carlos-villalpando.jpg"
   },
   {
     "name": "Chris Milton",
@@ -102,10 +78,28 @@
     "photo": "/images/team/chris-milton.jpg"
   },
   {
-    "name": "Kyle Rickert",
+    "name": "Chris Thorson",
     "role": "Board Member",
     "group": "Adult",
-    "photo": "/images/team/kyle-rickert.jpg"
+    "photo": "/images/team/chris-thorson.jpg"
+  },
+  {
+    "name": "Christina Fanola",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/placeholder.jpg"
+  },
+  {
+    "name": "CJ Harayda",
+    "role": "Board Secretary",
+    "group": "Adult",
+    "photo": "/images/team/cj-harayda.jpg"
+  },
+  {
+    "name": "Dan Lind",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/placeholder.jpg"
   },
   {
     "name": "Gaurav Singh",
@@ -114,16 +108,22 @@
     "photo": "/images/team/gaurav-singh.jpg"
   },
   {
+    "name": "Kyle Rickert",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/kyle-rickert.jpg"
+  },
+  {
     "name": "Penelope Specker",
     "role": "Board Member",
     "group": "Adult",
     "photo": "/images/team/placeholder.jpg"
   },
   {
-    "name": "Chris Thorson",
+    "name": "Ryan Arneson",
     "role": "Board Member",
     "group": "Adult",
-    "photo": "/images/team/chris-thorson.jpg"
+    "photo": "/images/team/ryan-arneson.jpg"
   },
   {
     "name": "Sarah Shindelar",
