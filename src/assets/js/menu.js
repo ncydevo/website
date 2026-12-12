@@ -1,4 +1,4 @@
-// Mobile menu and dropdown submenus. This is the only JavaScript on the site.
+// Mobile menu and dropdown submenus.
 // Without it the menu still works: on phones it shows as a plain list, and on
 // desktop the dropdowns open on hover or when a link inside gets focus.
 //

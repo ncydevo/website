@@ -1,4 +1,5 @@
 {#- Photo gallery: a row of square photos you can swipe or scroll sideways.
+    Arrow buttons (gallery.js) appear when there are more photos than fit.
     Fields: heading (optional), intro (optional), label (what the photos show, for screen
     readers), images (list of src + alt), background (default grey). -#}
 <section class="section section--{{ section.background or 'grey' }}">
@@ -9,12 +10,22 @@
     {%- if section.intro %}
     <p class="section__intro">{{ section.intro }}</p>
     {%- endif %}
-    <div class="gallery" role="region" tabindex="0" aria-label="{{ section.label or section.heading or 'Photo gallery' }} (scrolls sideways)">
-      <ul role="list">
-        {%- for image in section.images %}
-        <li><img src="{{ image.src }}" alt="{{ image.alt }}" sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 36vw, 80vw"></li>
-        {%- endfor %}
-      </ul>
+    <div class="gallery">
+      <div class="gallery__scroller" role="region" tabindex="0" aria-label="{{ section.label or section.heading or 'Photo gallery' }} (scrolls sideways)">
+        <ul role="list">
+          {%- for image in section.images %}
+          <li><img src="{{ image.src }}" alt="{{ image.alt }}" sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 36vw, 80vw"></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="gallery__controls" hidden>
+        <button type="button" class="gallery__button" data-direction="-1" aria-label="Previous photos">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+        </button>
+        <button type="button" class="gallery__button" data-direction="1" aria-label="Next photos">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </section>

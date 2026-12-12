@@ -40,7 +40,7 @@ For changes beyond content. **Read `docs/decisions/` first**: each record explai
 
 - **Layouts:** `src/_includes/layouts/`. `base.njk` is the page shell. `interior.njk` is used by every page except the home page, which uses `home.njk`. Both render a page's `sections` list through `src/_includes/partials/sections.njk`.
 - **Section templates:** `src/_includes/sections/`, one file per section type. When a page needs something new, add a shared section type and document it in `docs/sections.md` (decision 0003).
-- **Header, menu and footer:** `src/_includes/partials/`. The menu's behavior is `src/assets/js/menu.js`, the site's only JavaScript. It must keep working by keyboard: Tab, Enter, Escape (0008).
+- **Header, menu and footer:** `src/_includes/partials/`. The menu's behavior is `src/assets/js/menu.js`. It must keep working by keyboard: Tab, Enter, Escape (0008). The only other script is `src/assets/js/gallery.js`, the photo gallery arrows (0014). Everything must still work without JavaScript.
 - **CSS:** `src/assets/css/main.css`, one file.
   - Colors, type sizes, spacing and widths are tokens at the top. Build with tokens, so a design change is a one-line edit.
   - Blue (`--color-accent`) takes black text. Blue text uses `--color-accent-strong` (0005, 0013).
