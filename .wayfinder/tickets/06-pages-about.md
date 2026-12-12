@@ -1,6 +1,6 @@
 # 06 Interior pages: About section
 
-**Status:** todo
+**Status:** done (2026-12-11)
 
 ## Goal
 Move these pages onto the shared interior layout, with their own content: About Us, Story & Mission, Our Approach (/our-approach/), Community, Leadership, Our Founder, Volunteer (/about-us/volunteer/).
@@ -13,3 +13,11 @@ Move these pages onto the shared interior layout, with their own content: About 
 
 ## Done when
 Every page in this section builds, passes `npm run check`, and matches the reference except where we normalized it on purpose.
+
+## Outcome
+- All 7 pages built. New shared section types (used across 06–08): `split`, `cards`, `quote`, `statement`, `timeline`, `team`, `faq`, `logos`, `actions`. They're documented in `docs/sections.md`.
+- The section_title plus background-image heroes were normalized to the standard split hero. Story & Mission's sticky-year script became a CSS-only `timeline`.
+- Leadership people live in `src/_data/team.json`. Officers come first, then alphabetical; WordPress had no order. Coaches are a list of names. Portraits have empty alt because the name sits beside each one.
+- Volunteer: the form became an email button (decision 0007). Tax ID fixed. "Adrenaline rush tour" (theme demo) title dropped.
+- Theme demo counters dropped from About Us and Story & Mission.
+- Checked in Chrome at 1440px (scaled iframe) and 390px. `npm run check` passes, every internal link resolves, and no non-trailing-slash links remain. Image import mapping: `scripts/migration/images.json`. Alt text was written from contact sheets.

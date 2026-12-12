@@ -7,7 +7,9 @@
     <h2 class="section__heading">{{ section.heading }}</h2>
     {%- endif %}
     <div class="prose">
+      {%- if section.body %}
       {{ section.body | renderContent("md") | safe }}
+      {%- endif %}
       {%- set buttons = section.buttons %}
       {% include "sections/_buttons.njk" %}
     </div>

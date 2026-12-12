@@ -1,0 +1,18 @@
+{#- Logos: a row of sponsor or partner logos.
+    Fields: heading, items: name, image, url (optional link), background. -#}
+<section class="section section--{{ section.background or 'white' }}">
+  <div class="container">
+    {%- if section.heading %}
+    <h2 class="section__title">{{ section.heading }}</h2>
+    {%- endif %}
+    <ul class="logos" role="list">
+      {%- for item in section.items %}
+      <li>
+        {%- if item.url %}<a href="{{ item.url }}">{% endif %}
+        <img src="{{ item.image }}" alt="{{ item.name }}" sizes="12rem">
+        {%- if item.url %}</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

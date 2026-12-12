@@ -1,6 +1,6 @@
 # 07 Interior pages: Programs section
 
-**Status:** todo
+**Status:** done (2026-12-11)
 
 ## Goal
 Move these pages onto the shared interior layout, with their own content: Our Programs, Youth Programs, Devo Team, Homeschool Homies, Adult Programs.
@@ -13,3 +13,9 @@ Move these pages onto the shared interior layout, with their own content: Our Pr
 
 ## Done when
 Every page in this section builds, passes `npm run check`, and matches the reference except where we normalized it on purpose.
+
+## Outcome
+- All 5 pages built. Youth Programs' three dark program blocks became an image `cards` grid. The Devo FAQ uses `<details>` (no JS).
+- Devo FAQ problems kept as they are and logged in `docs/content-todo.md`. Adult Programs' gym rentals card has no link, with a `TODO (owner)` comment.
+- The Our Programs "Youth Programs" banner became a single image card.
+- Checked in Chrome at 1440px (scaled iframe) and 390px. `npm run check` passes, every internal link resolves, and no non-trailing-slash links remain. Image import mapping: `scripts/migration/images.json`. Alt text was written from contact sheets.

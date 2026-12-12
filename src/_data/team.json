@@ -1,0 +1,198 @@
+[
+  {
+    "name": "Sam Arneson",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/sam-arneson.jpg"
+  },
+  {
+    "name": "Allison Claydon",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/allison-claydon.jpg"
+  },
+  {
+    "name": "Haley Honmyhr",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/haley-honmyhr.jpg"
+  },
+  {
+    "name": "Eric Oien",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/eric-oien.jpg"
+  },
+  {
+    "name": "Max Oien",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/max-oien.jpg"
+  },
+  {
+    "name": "Penny Rients",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/placeholder.jpg"
+  },
+  {
+    "name": "Arnav Singh",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/arnav-singh.jpg"
+  },
+  {
+    "name": "Maeve Thatcher",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/maeve-thatcher.jpg"
+  },
+  {
+    "name": "Maverick Tiller",
+    "role": "Youth Board Member",
+    "group": "Youth",
+    "photo": "/images/team/maverick-tiller.jpg"
+  },
+  {
+    "name": "Isaac Trachtenberg",
+    "role": "Communications",
+    "group": "Youth",
+    "photo": "/images/team/isaac-trachtenberg.jpg"
+  },
+  {
+    "name": "Carlos Villalpando",
+    "role": "Board Chair",
+    "group": "Adult",
+    "photo": "/images/team/carlos-villalpando.jpg"
+  },
+  {
+    "name": "CJ Harayda",
+    "role": "Board Secretary",
+    "group": "Adult",
+    "photo": "/images/team/cj-harayda.jpg"
+  },
+  {
+    "name": "Adam Trachtenberg",
+    "role": "Board Treasurer",
+    "group": "Adult",
+    "photo": "/images/team/adam-trachtenberg.jpg"
+  },
+  {
+    "name": "Ryan Arneson",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/ryan-arneson.jpg"
+  },
+  {
+    "name": "Christina Fanola",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/placeholder.jpg"
+  },
+  {
+    "name": "Dan Lind",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/placeholder.jpg"
+  },
+  {
+    "name": "Chris Milton",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/chris-milton.jpg"
+  },
+  {
+    "name": "Kyle Rickert",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/kyle-rickert.jpg"
+  },
+  {
+    "name": "Gaurav Singh",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/gaurav-singh.jpg"
+  },
+  {
+    "name": "Penelope Specker",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/placeholder.jpg"
+  },
+  {
+    "name": "Chris Thorson",
+    "role": "Board Member",
+    "group": "Adult",
+    "photo": "/images/team/chris-thorson.jpg"
+  },
+  {
+    "name": "Sarah Shindelar",
+    "role": "Interim Executive Director",
+    "group": "Staff",
+    "photo": "/images/team/sarah-shindelar.jpg"
+  },
+  {
+    "name": "Paruj Archaya",
+    "group": "Coach"
+  },
+  {
+    "name": "Cullan Fehr",
+    "group": "Coach"
+  },
+  {
+    "name": "Morgan Hendricks",
+    "group": "Coach"
+  },
+  {
+    "name": "Ciara Thatcher",
+    "group": "Coach"
+  },
+  {
+    "name": "Ben Pernitz",
+    "group": "Coach"
+  },
+  {
+    "name": "Cindy Shaffner",
+    "group": "Coach"
+  },
+  {
+    "name": "Carlos Villalpando",
+    "group": "Coach"
+  },
+  {
+    "name": "David Gustafson",
+    "group": "Coach"
+  },
+  {
+    "name": "Todd Hunter",
+    "group": "Coach"
+  },
+  {
+    "name": "Rebecca Goheen",
+    "group": "Coach"
+  },
+  {
+    "name": "Jake Honmyhr",
+    "group": "Coach"
+  },
+  {
+    "name": "Kyle Rickert",
+    "group": "Coach"
+  },
+  {
+    "name": "Gina Rumore",
+    "group": "Coach"
+  },
+  {
+    "name": "Bruce Martens",
+    "group": "Coach"
+  },
+  {
+    "name": "Rachel McCloskey",
+    "group": "Coach"
+  },
+  {
+    "name": "Ani McQuillen",
+    "group": "Coach"
+  }
+]

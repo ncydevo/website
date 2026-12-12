@@ -1,0 +1,27 @@
+{#- Team: people from src/_data/team.json whose `group` matches.
+    People with a photo show as portraits; people without one show as a
+    list of names. Fields: heading, group (Youth | Adult | Staff | Coach),
+    image + alt (optional photo above the list), background. -#}
+<section class="section section--{{ section.background or 'white' }}">
+  <div class="container">
+    <h2 class="section__title section__title--center">{{ section.heading }}</h2>
+    {%- if section.image %}
+    <div class="team__photo"><img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 64rem) 70rem, 100vw"></div>
+    {%- endif %}
+    <ul class="team" role="list">
+      {%- for person in team %}{% if person.group == section.group and person.photo %}
+      <li class="team__person">
+        {#- alt is empty on purpose: the name is right below the photo #}
+        <img src="{{ person.photo }}" alt="" sizes="(min-width: 64rem) 16rem, 45vw">
+        <p class="team__name">{{ person.name }}</p>
+        {%- if person.role %}<p class="team__role">{{ person.role }}</p>{% endif %}
+      </li>
+      {%- endif %}{% endfor %}
+    </ul>
+    <ul class="team-names" role="list">
+      {%- for person in team %}{% if person.group == section.group and not person.photo %}
+      <li>{{ person.name }}{% if person.role %} <span class="team__role">{{ person.role }}</span>{% endif %}</li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>

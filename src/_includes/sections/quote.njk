@@ -1,0 +1,14 @@
+{#- Quote: a rider's words on a dark band, with a photo.
+    Fields: quote, name (who said it, e.g. "Izzy, 17"), image + alt,
+    imagePosition (right | left, default right), background (default dark). -#}
+<section class="section section--{{ section.background or 'dark' }}">
+  <div class="container split{% if section.imagePosition != 'left' %} split--image-right{% endif %}">
+    <div class="split__media">
+      <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 64rem) 34rem, 100vw">
+    </div>
+    <figure class="quote">
+      <blockquote><p>“{{ section.quote }}”</p></blockquote>
+      <figcaption>{{ section.name }}</figcaption>
+    </figure>
+  </div>
+</section>

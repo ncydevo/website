@@ -15,7 +15,7 @@ KEEP = ["/", "/about-us/", "/about-us/story-mission/", "/our-approach/", "/about
         "/our-programs/youth-programs/homeschool-homies/", "/our-programs/adult-programs/", "/support/",
         "/support/donate/", "/support/sponsor/", "/about-us/volunteer/", "/support/contact/"]
 NS = {"wp": "http://wordpress.org/export/1.2/", "content": "http://purl.org/rss/1.0/modules/content/"}
-CONTENT_KEY = re.compile(r"(^|_)(title|text|editor|html|tagline|label|digit|number|shortcode|content|caption|subtitle|description|name|position|role|template_id)$")
+CONTENT_KEY = re.compile(r"(^|_)(title|text|editor|html|tagline|label|digit|number|shortcode|content|caption|subtitle|description|name|position|role|template_id|link|url|href)$")
 STYLE_KEY = re.compile(r"(typography|color|margin|padding|size|width|height|align|font|border|shadow|animation|css|hover|gap|position_|_tag$|^_)")
 SITE = "https://ncydevo.org"
 

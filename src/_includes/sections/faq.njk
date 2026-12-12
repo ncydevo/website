@@ -1,0 +1,18 @@
+{#- FAQ: questions that open to show their answer (no JavaScript needed).
+    Fields: heading, items: question, answer (Markdown), background. -#}
+<section class="section section--{{ section.background or 'white' }}">
+  <div class="container{% if section.heading %} section__split{% endif %}">
+    {%- if section.heading %}
+    <h2 class="section__heading">{{ section.heading }}</h2>
+    {%- endif %}
+    <div class="faq">
+      {#- asyncEach: the Markdown filter is async (see layouts/interior.njk) #}
+      {%- asyncEach item in section.items %}
+      <details class="faq__item">
+        <summary>{{ item.question }}</summary>
+        <div class="prose">{{ item.answer | renderContent("md") | safe }}</div>
+      </details>
+      {%- endeach %}
+    </div>
+  </div>
+</section>

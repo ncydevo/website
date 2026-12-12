@@ -1,0 +1,24 @@
+{#- Split: a photo beside text.
+    Fields: image + alt, heading, label (small line above the heading), body
+    (Markdown), buttons, imagePosition (left | right, default left),
+    background (white | grey | page | dark | accent). -#}
+<section class="section section--{{ section.background or 'white' }}">
+  <div class="container split{% if section.imagePosition == 'right' %} split--image-right{% endif %}">
+    <div class="split__media">
+      <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 64rem) 34rem, 100vw">
+    </div>
+    <div class="split__text prose">
+      {%- if section.label %}
+      <p class="eyebrow">{{ section.label }}</p>
+      {%- endif %}
+      {%- if section.heading %}
+      <h2>{{ section.heading }}</h2>
+      {%- endif %}
+      {%- if section.body %}
+      {{ section.body | renderContent("md") | safe }}
+      {%- endif %}
+      {%- set buttons = section.buttons %}
+      {% include "sections/_buttons.njk" %}
+    </div>
+  </div>
+</section>

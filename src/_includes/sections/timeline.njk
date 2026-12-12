@@ -1,0 +1,17 @@
+{#- Timeline: years down the left (they stay in view while you scroll),
+    what happened on the right.
+    Fields: heading (optional), items: year, text (Markdown). -#}
+<section class="section section--{{ section.background or 'white' }}">
+  <div class="container">
+    <h2 class="{% if section.heading %}section__title{% else %}visually-hidden{% endif %}">{{ section.heading or "Timeline" }}</h2>
+    <ol class="timeline" role="list">
+      {#- asyncEach: the Markdown filter is async (see layouts/interior.njk) #}
+      {%- asyncEach item in section.items %}
+      <li class="timeline__item">
+        <h3 class="timeline__year">{{ item.year }}</h3>
+        <div class="prose">{{ item.text | renderContent("md") | safe }}</div>
+      </li>
+      {%- endeach %}
+    </ol>
+  </div>
+</section>

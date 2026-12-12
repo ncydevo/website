@@ -19,6 +19,9 @@ The site will be maintained by people who may not be developers, usually through
 | Photos | `src/images/<page-name>/`. The build makes optimized versions; see `docs/sections.md`. |
 | Section templates (hero, text, gallery…) | `src/_includes/sections/` |
 | Shared Community / Identity / Purpose band | `src/_data/values.json` |
+| Shared Register / Volunteer / Donate / Coach / Sponsor band | `src/_data/actions.json` |
+| Board, staff and coaches (Leadership page) | `src/_data/team.json` |
+| Known content problems to fix | `docs/content-todo.md` |
 | Organization facts (address, email, tax ID, social links) | `src/_data/site.json`. Change them here, never in a page. |
 | The menu (header navigation) | `src/_data/nav.json`. Add, remove or reorder items here; the header and phone menu update everywhere. |
 | Layouts and shared parts (header, footer) | `src/_includes/` (`layouts/` and `partials/`) |
@@ -32,7 +35,7 @@ The site will be maintained by people who may not be developers, usually through
 
 **Read `docs/sections.md` first.** In short:
 
-- An interior page is a Markdown file with `layout: layouts/interior.njk`, a `hero`, and a list of `sections` in its front matter. Each section's `type` (`text`, `gallery`, `values`) picks a shared template.
+- An interior page is a Markdown file with `layout: layouts/interior.njk`, a `hero`, and a list of `sections` in its front matter. Each section's `type` (`text`, `split`, `cards`, `gallery`, `quote`, `faq` and others) picks a shared template.
 - To make a new page, copy `src/our-programs/youth-programs/parkyds.md`, which is the model page, and change the words and photos.
 - Pages hold content only: no HTML, no inline styles. If a page needs something the section types can't do, add a section type (see `docs/sections.md`) rather than a one-off.
 

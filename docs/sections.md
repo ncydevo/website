@@ -46,11 +46,26 @@ Anything written below the closing `---` is shown as plain text right after the 
 |--------|--------------------|--------|
 | `text` | Heading on the left that stays in view while you scroll, text on the right. Without a heading, the text is one column. | `heading` (optional), `body` (Markdown), `buttons` (optional), `background` (optional) |
 | `gallery` | A row of square photos that scrolls sideways. | `images` (each with `src` and `alt`), `heading` (optional), `label` (optional: what the photos show, read by screen readers), `background` (optional, default grey) |
+| `split` | A photo beside text. | `image` + `alt`, `heading`, `label` (small line above the heading), `body` (Markdown), `buttons`, `imagePosition` (`left` or `right`), `background` |
+| `cards` | A grid of short items, each with an optional photo and buttons. | `heading`, `intro`, `columns` (2 or 3), `items` (each with `title`, `text` (Markdown), optional `image` + `alt`, optional `buttons`), `background` (default grey) |
+| `quote` | A rider's words on a dark band, with a photo. | `quote` (without quotation marks), `name` (for example "Izzy, 17"), `image` + `alt`, `imagePosition` |
+| `statement` | One big sentence on a dark band, such as the mission. | `label` (for example "Our Mission"), `text` |
+| `timeline` | Years down the left, what happened on the right. | `heading`, `items` (each with `year` in quotes, like `"2024"`, and `text` (Markdown)) |
+| `faq` | Questions that open to show their answer. | `heading`, `items` (each with `question` and `answer` (Markdown)) |
+| `team` | Portraits of people in one group. People without a photo show as a list of names. | `heading`, `group` (`Youth`, `Adult`, `Staff` or `Coach`), optional `image` + `alt`. The people are in `src/_data/team.json`. |
+| `logos` | A row of sponsor or partner logos. | `heading`, `items` (each with `name`, `image`, optional `url`) |
 | `values` | The shared Community / Identity / Purpose band with three shaped photos. | None. Its words and photos are in `src/_data/values.json`, and changing them there changes every page. |
+| `actions` | The shared Register / Volunteer / Donate / Coach / Sponsor band. | None. The links are in `src/_data/actions.json`. |
 
-**Buttons** (in `hero` or a `text` section) are a list. Each has `text` and `url`, plus an optional `style`: `outline` (black border) or `accent` (orange). Without a style, the button is filled black.
+**Buttons** (in `hero`, `text`, `split` and card items) are a list. Each has `text` and `url`, plus an optional `style`: `outline` (black border) or `accent` (orange). Without a style, the button is filled black.
 
-**Backgrounds:** `white` (the default for text), `grey` (the default for galleries) or `page` (the light page grey). Alternate them so neighboring sections stand apart.
+**Backgrounds:** `white` (the default for most types), `grey`, `page` (the light page grey), `dark` (black, white text) or `accent` (NCYD orange, black text). Alternate them so neighboring sections stand apart.
+
+**Quotes in YAML:** if a line of text starts with `*` or `"`, or contains `: ` (colon and space), put it in a `|` block (as `body` does above) or wrap it in double quotes, or the build will fail.
+
+**People:** to add, remove or change a board member, coach or staff member, edit `src/_data/team.json`. Put their photo in `src/images/team/`. Someone without a photo yet can use `/images/team/placeholder.jpg`, or leave out `photo` to appear in the list of names.
+
+**Forms:** the site has no contact forms. Use a button that links to `mailto:info@ncydevo.org` (see `docs/decisions/0007-email-instead-of-forms.md`).
 
 ## Photos
 
