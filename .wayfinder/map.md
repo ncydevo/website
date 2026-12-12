@@ -1,6 +1,6 @@
 # Map: ncydevo.org static site
 
-Charted 2026-12-11. The decisions behind it are in `charting-log.md`. **All tickets done 2026-12-11.** Going live and the GitHub org/repo are next, outside this map.
+Charted 2026-12-11. The decisions that came out of it are recorded in `docs/decisions/`. **All tickets done 2026-12-11.** Going live and the GitHub org/repo are next, outside this map.
 
 ## Destination
 
