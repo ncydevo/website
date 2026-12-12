@@ -1,7 +1,7 @@
 {
   "name": "ncyd-static",
   "version": "1.0.0",
-  "description": "Static site for NCYD (ncydevo.org)",
+  "description": "Static site for the National Center for Youth Development (ncydevo.org)",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",

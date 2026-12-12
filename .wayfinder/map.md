@@ -29,7 +29,7 @@ It's done when:
 | # | Ticket | Depends on | Status |
 |---|--------|-----------|--------|
 | 01 | [Scaffold Eleventy + agent docs](tickets/01-scaffold.md) | — | done |
-| 02 | [Capture the live site as reference](tickets/02-capture-reference.md) | — | todo |
+| 02 | [Capture the live site as reference](tickets/02-capture-reference.md) | — | done |
 | 03 | [Design tokens, fonts, base CSS](tickets/03-design-tokens.md) | 01, 02 | todo |
 | 04 | [Site chrome: header, mobile menu, footer](tickets/04-chrome.md) | 03 | todo |
 | 05 | [Interior layout via the ParkYDs page](tickets/05-interior-layout.md) | 04 | todo |
@@ -46,9 +46,9 @@ It's done when:
 ## Known unknowns
 
 - **GitHub org/repo and hosting:** later. Create an org on the Free plan and apply for GitHub for Nonprofits (free Team plan). A public repo gets free Pages and Actions.
-- **Fetching the live site:** it blocks plain `curl` with a 403. Ticket 02 has to find a method that works, such as a headless browser or the Chrome extension.
+- **Fetching the live site:** settled. The export plus web-fetch (text and images) plus Chrome (computed styles). Plain curl gets 403.
 - **Fidelity check:** settled. Side-by-side review against the reference screenshots, no pixel diffs.
-- **Font licensing:** settle it in 03.
+- **Font licensing:** settled. Archivo and Lexend are both SIL OFL, so we can self-host them.
 
 ## Deferred content (not in this route; see `content-todo.md` once 12 writes it)
 

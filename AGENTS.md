@@ -1,6 +1,6 @@
 # NCYD website
 
-This is the static website for NCYD at https://ncydevo.org/. It replaces the old WordPress site, and Eleventy builds it into plain HTML and CSS that can be hosted anywhere.
+This is the static website for the National Center for Youth Development (NCYD) at https://ncydevo.org/. It replaces the old WordPress site, and Eleventy builds it into plain HTML and CSS that can be hosted anywhere.
 
 The site will be maintained by people who may not be developers, usually through an AI assistant. Keep changes simple and in the expected place, and run the checks after every change.
 
@@ -34,4 +34,4 @@ The site will be maintained by people who may not be developers, usually through
 
 ## Status
 
-The site is being rebuilt from the WordPress original. See `.wayfinder/map.md` for progress. `src/_data/site.json` still needs the full organization name and the Instagram URL, which ticket 02 fills in.
+The site is being rebuilt from the WordPress original. See `.wayfinder/map.md` for progress.
