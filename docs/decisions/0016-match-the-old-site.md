@@ -12,4 +12,4 @@
 - Still build pages from the shared layout and sections (0003, 0006). Where the old site differs page by page, add a section field rather than a one-off layout.
 
 ## Consequences
-Content width now follows the old theme's grid (1300 / 1100 / 960px, then 86% of the screen from 1024px down), and the header and footer run the full screen width with 45px side space. Accessibility fixes (contrast, focus, alt text) stay even where the old site lacked them.
+Content width now follows the old theme's grid (1300 / 1100 / 960px, then 86% of the screen from 1024px down), and the header and footer run the full screen width with 45px side space. Accessibility fixes (contrast, focus, alt text) stay even where the old site lacked them. The header is one of these: it stays a white bar above the page, because white menu words over a photo fail contrast wherever the photo is light.
