@@ -5,6 +5,7 @@ description: NCYD is led by a Youth Board of Directors, supported by an adult bo
 
 # The people (names, roles, photos) are in src/_data/team.json.
 hero:
+  layout: centered
   title: Leadership
   image: /images/leadership/2026-27-youth-board.jpg
   alt: The NCYD Youth Board stands together in the NCYD space.

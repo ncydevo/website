@@ -1,7 +1,8 @@
-{#- Page hero: big heading and intro on a grey panel, photo on the right.
+{#- Page hero: big heading and intro on a light panel, photo beside it; or,
+    with hero.layout: centered, title and intro centered with the photo below.
     Front matter: hero.title (defaults to the page title), hero.subtitle (optional small line under the title), hero.intro (Markdown),
-    hero.image + hero.alt (optional), hero.buttons (optional). -#}
-<section class="hero{% if not hero.image %} hero--no-image{% endif %}">
+    hero.image + hero.alt (optional), hero.buttons (optional), hero.layout (optional: centered). -#}
+<section class="hero{% if not hero.image %} hero--no-image{% endif %}{% if hero.layout %} hero--{{ hero.layout }}{% endif %}">
   <div class="hero__text">
     <h1>{{ hero.title or title }}</h1>
     {%- if hero.subtitle %}
@@ -15,7 +16,7 @@
   </div>
   {%- if hero.image %}
   <div class="hero__media">
-    <img src="{{ hero.image }}" alt="{{ hero.alt }}" sizes="(min-width: 64rem) 50vw, 100vw" loading="eager" fetchpriority="high">
+    <img src="{{ hero.image }}" alt="{{ hero.alt }}" sizes="{% if hero.layout == 'centered' %}(min-width: 64rem) 69rem{% else %}(min-width: 64rem) 50vw{% endif %}, 100vw" loading="eager" fetchpriority="high">
   </div>
   {%- endif %}
 </section>

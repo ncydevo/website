@@ -4,6 +4,7 @@ title: Story & Mission
 description: NCYD’s mission, vision and values, and how a mountain bike, a gym space and a vision of equitable opportunity sparked a community in 2017.
 
 hero:
+  layout: centered
   title: Empowering youth through cycling
   intro: National Center for Youth Development (NCYD) empowers youth to build a community—where they can find identity and purpose—through age-based programming on and off the bike.
   image: /images/story/img-6154.jpg

@@ -4,6 +4,7 @@ title: About Us
 description: National Center for Youth Development is a Minneapolis-based nonprofit that empowers youth to find community, identity, and purpose through cycling.
 
 hero:
+  layout: centered
   title: About Us
   intro: Your support is critical to our mission of empowering youth in their quest for community, identity, and purpose.
   image: /images/about/lutsen20.jpg

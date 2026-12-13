@@ -4,6 +4,7 @@ title: Volunteer
 description: Volunteer with NCYD as a board member, coach, race-day helper, or at social and community service events.
 
 hero:
+  layout: centered
   title: Share Your Time
   intro: If you like riding bikes, instilling confidence in kids, and creating community, we need you!
   image: /images/volunteer/img-4632.jpg

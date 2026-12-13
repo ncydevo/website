@@ -4,6 +4,7 @@ title: Sponsor
 description: Sponsor NCYD with cash, products, event space or supplies, and support youth development through mountain biking.
 
 hero:
+  layout: centered
   title: Sponsor Our Community
   intro: Your support is critical to our mission of empowering youth in their quest for community, identity, and purpose.
   image: /images/sponsor/img-6343.jpg

@@ -4,6 +4,7 @@ title: Our Founder
 description: Bruce Martens founded NCYD in 2017 and has a long record of providing equitable opportunities for people to grow on the bike.
 
 hero:
+  layout: centered
   title: Our Founder
   intro: "**Bruce Martens** has a deep and long-established reputation for providing equitable opportunities for all people who desire to grow in competence and confidence on the bike."
 

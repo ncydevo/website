@@ -351,7 +351,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 @media (min-width: 64.0625rem) {
   /* see-through over the page's first section, which leaves room for it */
   .site-header { position: absolute; inset: 0 0 auto; background: transparent; }
-  main > :first-child:not(.home-hero) { padding-top: var(--header-height); }
+  main > :first-child:not(.home-hero, .hero) { padding-top: var(--header-height); }
   .site-header__inner { display: grid; grid-template-columns: 1fr auto 1fr; min-height: var(--header-height); }
   .site-header__logo img { height: 3.125rem; } /* 50px */
   .site-nav__list { display: flex; align-items: center; gap: 2.5rem; } /* 40px */
@@ -483,32 +483,41 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .prose > .button-row { margin-top: var(--space-6); }
 
-/* Hero: text on a grey panel, photo bleeding to the right edge */
+/* Hero, as on the old site. Default (split): a light panel with the text,
+   photo beside it on wide screens and below it on smaller ones, inside a
+   grey band. layout: centered puts the title and intro in the middle of the
+   page background, with the photo below at the content width. */
 .hero {
   display: grid;
   background: var(--color-surface-strong);
+  --hero-pad: 6.25rem; /* 100px from the screen edge */
 }
 .hero__text {
-  align-self: center;
-  padding: var(--space-8) var(--gutter);
+  padding: 4.375rem var(--hero-pad) var(--space-7); /* 70px top */
+  background: #f6f6f6;
 }
 .hero__subtitle { margin-top: var(--space-2); font-weight: 700; }
-.hero__text .lead { max-width: 36rem; margin-top: var(--space-5); }
+.hero__text .lead { margin-top: var(--space-5); }
 .hero__text .button-row { margin-top: var(--space-6); }
 .hero__media { aspect-ratio: 4 / 3; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 64rem) {
-  .hero { grid-template-columns: 1fr 1fr; min-height: 36rem; }
+@media (max-width: 42.5rem) { .hero { --hero-pad: 10vw; } }
+@media (min-width: 64.0625rem) {
+  .hero { grid-template-columns: 1fr 1fr; min-height: 36rem; padding: 6.25rem 0 1.875rem; } /* grey bands: 100px top, 30px bottom */
   .hero--no-image { grid-template-columns: 1fr; min-height: 0; }
-  .hero__text {
-    padding-block: var(--space-9);
-    /* line the text up with the page content below */
-    padding-inline: max(var(--gutter), calc(50vw - var(--container) / 2)) var(--space-8);
-  }
+  .hero__text { padding: var(--hero-pad); }
   /* the photo fills the panel without setting its height, so a tall photo
      doesn't make a tall hero */
   .hero__media { position: relative; aspect-ratio: auto; }
   .hero__media img { position: absolute; inset: 0; }
+}
+
+.hero--centered { display: block; min-height: 0; padding: 1.875rem 0 0; background: none; text-align: center; }
+.hero--centered .hero__text { max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter); background: none; }
+.hero--centered .hero__media { position: relative; width: calc(100% - 2 * var(--gutter)); max-width: var(--container); height: 37.5rem; margin: 3.125rem auto 0; aspect-ratio: auto; } /* 600px tall at every width */
+.hero--centered .hero__media img { position: static; }
+@media (min-width: 64.0625rem) {
+  .hero--centered { padding-top: 6.25rem; } /* title 100px from the top, under the see-through header */
 }
 
 /* Text: sticky heading left, text right */

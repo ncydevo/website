@@ -15,6 +15,7 @@ description: One sentence for search results.
 hero:
   title: Creating summer biking adventures for kids   # big heading; defaults to `title`
   subtitle: (and sometimes bikes)                     # optional small line under the heading
+  layout: centered                                    # optional: title and intro centered, photo below (old About Us pages)
   intro: A sentence or two under the heading.
   image: /images/parkyds/hero.jpg                     # optional
   alt: What the photo shows.                          # required with image
