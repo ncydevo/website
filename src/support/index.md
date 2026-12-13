@@ -27,6 +27,7 @@ sections:
         url: /about-us/volunteer/
 
   - type: cards
+    textFont: archivo
     heading: Your support makes it happen.
     intro: Empowering our youth also means providing equitable opportunity for all. One way we do this is to ensure cost is never a barrier to youth participating in our programs. In addition to need-based financial aid for all of our programs, we provide bikes to youth who cannot afford them.
     items:

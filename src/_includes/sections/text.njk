@@ -6,7 +6,7 @@
     buttons, background (white | grey | page),
     icon (optional: a small black PNG shown above each #### heading in the body),
     rules (optional, with icon: true draws a line between those items). -#}
-<section class="section section--{{ section.background or 'white' }}">
+<section class="section section--{{ section.background or 'white' }}{% if section.textFont == 'archivo' %} section--archivo{% endif %}">
   {%- if section.heading and not section.body and not section.buttons %}
   <div class="container">
     <h2 class="section__heading section__heading--band{% if section.headingStyle == 'accent' %} section__heading--accent{% endif %}">{{ section.heading }}</h2>

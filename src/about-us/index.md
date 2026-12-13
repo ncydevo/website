@@ -36,6 +36,7 @@ sections:
     alt: Four smiling teens in NCYD and team sweatshirts squeeze together for a photo.
 
   - type: cards
+    textFont: archivo
     heading: What makes NCYD unique?
     items:
       - title: Rooted in community

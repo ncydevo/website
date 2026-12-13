@@ -2,7 +2,7 @@
     Fields: image + alt, heading, label (small line above the heading), body
     (Markdown), buttons, imagePosition (left | right, default left),
     background (white | grey | page | dark | accent). -#}
-<section class="section section--{{ section.background or 'white' }}">
+<section class="section section--{{ section.background or 'white' }}{% if section.textFont == 'archivo' %} section--archivo{% endif %}">
   <div class="container split{% if section.imagePosition == 'right' %} split--image-right{% endif %}">
     <div class="split__media">
       <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 64rem) 34rem, 100vw">

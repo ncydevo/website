@@ -46,6 +46,8 @@ Anything written below the closing `---` is shown as plain text right after the 
 
 ## Section types
 
+Running text in sections is set in Roboto, as on the old site. On a `text`, `split` or `cards` section, `textFont: archivo` keeps it in Archivo, for the sections the old site set that way (see decision 0017).
+
 | `type` | What it looks like | Fields |
 |--------|--------------------|--------|
 | `text` | Heading on the left that stays in view while you scroll, text on the right. Without a heading, the text is one column. | `heading` (optional), `headingStyle` (optional: `accent` makes the heading larger and blue, to set a section apart), `body` (Markdown; leave out `body` and `buttons` for a heading-only band that introduces the sections below it), `buttons` (optional), `background` (optional), `icon` (optional: a small black PNG in `src/assets/images/serve/`, shown above each `####` heading in the body), `rules` (optional, with `icon`: `true` draws a line between those items) |

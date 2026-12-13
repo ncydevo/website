@@ -29,6 +29,7 @@ sections:
     alt: Four teen riders in helmets and a safety vest smile together.
 
   - type: cards
+    textFont: archivo
     items:
       - title: Have you heard?
         icon: /assets/images/serve/carabiner.png

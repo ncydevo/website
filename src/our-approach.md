@@ -11,6 +11,7 @@ hero:
 
 sections:
   - type: text
+    textFont: archivo
     rules: true
     heading: We empower youth.
     icon: /assets/images/serve/carabiner.png
@@ -30,6 +31,7 @@ sections:
     alt: Riders roll their bikes toward the start area of a race.
 
   - type: text
+    textFont: archivo
     rules: true
     heading: We follow a long-term youth development model.
     icon: /assets/images/serve/carabiner.png
@@ -50,6 +52,7 @@ sections:
     alt: A group of teen girls stands together, holding treats.
 
   - type: text
+    textFont: archivo
     rules: true
     heading: We focus on community.
     icon: /assets/images/serve/carabiner.png
@@ -69,6 +72,7 @@ sections:
     alt: A rider climbs over rocks on a mountain bike course.
 
   - type: cards
+    textFont: archivo
     items:
       - title: Have you heard?
         icon: /assets/images/serve/carabiner.png

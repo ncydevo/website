@@ -48,6 +48,7 @@ sections:
       *If you’re looking to make a contribution of $10,000 or more, please ask us about our title sponsor option.*
 
   - type: split
+    textFont: archivo
     background: grey
     imagePosition: right
     image: /images/programs/img-2041.jpg

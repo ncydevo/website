@@ -20,6 +20,7 @@ sections:
       When on the bike or in the gym, our goal is to expose participants to challenges appropriate to their developmental level through coached group activities.
 
   - type: cards
+    textFont: archivo
     background: grey
     heading: How can we support you?
     columns: 2

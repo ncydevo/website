@@ -27,6 +27,20 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Roboto";
+  src: url("/assets/fonts/roboto-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("/assets/fonts/roboto-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: "Lexend";
   src: url("/assets/fonts/lexend-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
@@ -56,6 +70,7 @@
   /* Type */
   --font-body: "Archivo", system-ui, sans-serif;
   --font-display: "Lexend", "Archivo", system-ui, sans-serif;
+  --font-text: "Roboto", "Archivo", system-ui, sans-serif; /* running text, where the old site used Roboto (0017) */
   --text-base: 1.125rem;                              /* 18px */
   --text-small: 0.875rem;
   --text-label: 0.8125rem;                            /* 13px: nav, buttons */
@@ -142,6 +157,10 @@ a:hover { color: var(--color-accent-strong); }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 strong, b { font-weight: 700; }
 hr { border: 0; border-top: 1px solid var(--color-rule); }
+
+/* Running text in sections is Roboto, as on the old site; a section with
+   textFont: archivo keeps Archivo where the old site did (0017). */
+.section:not(.section--archivo) .prose :is(p, li) { font-family: var(--font-text); }
 
 /* Running text: spacing between paragraphs, headings and lists */
 .prose > * + * { margin-top: var(--space-4); }

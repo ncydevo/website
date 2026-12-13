@@ -3,7 +3,7 @@
     items: title, label (small line under the title, e.g. ages), text (Markdown), image + alt (optional),
     icon (optional small black PNG above the title, decorative), buttons (optional).
     note: optional { title, text (Markdown) } shown in a grey box under the grid. -#}
-<section class="section section--{{ section.background or 'grey' }}">
+<section class="section section--{{ section.background or 'grey' }}{% if section.textFont == 'archivo' %} section--archivo{% endif %}">
   <div class="container">
     {%- if section.heading %}
     <h2 class="section__title{% if section.items | length == 1 %} section__title--center{% endif %}">{{ section.heading }}</h2>
