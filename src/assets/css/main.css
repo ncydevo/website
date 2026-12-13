@@ -83,14 +83,21 @@
   --section-pad: clamp(3rem, 2rem + 4vw, 6rem);       /* vertical padding of page sections */
 
   /* Layout */
-  --container: 70rem;     /* 1120px content width */
+  --container: 68.75rem;  /* 1100px content width; changes with screen width, below */
   --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --edge: 2.8125rem;      /* 45px: header and footer distance from the screen edge */
   --header-height: 5.5rem; /* 88px; 70px under the mobile breakpoint */
   --radius: 0;            /* the brand uses square corners */
 
   /* Breakpoint (CSS variables can't be used in media queries, so it's
      written out as 64rem / 1024px wherever needed; search "64rem") */
 }
+
+/* Content width follows the old site's theme: 1300px on screens over 1440px,
+   1100px, then 960px up to 1200px, and 86% of the screen from 1024px down. */
+@media (min-width: 90.0625rem) { :root { --container: 81.25rem; } }
+@media (max-width: 75rem) { :root { --container: 60rem; } }
+@media (max-width: 64rem) { :root { --gutter: 7vw; --edge: 7vw; } }
 
 /* 3. Reset (modern, minimal) */
 *, *::before, *::after { box-sizing: border-box; }
@@ -152,6 +159,10 @@ hr { border: 0; border-top: 1px solid var(--color-rule); }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+/* header and footer run the full screen width, as on the old site */
+.site-header__inner,
+.site-footer__cols,
+.site-footer__bar-inner { max-width: none; padding-inline: var(--edge); }
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
