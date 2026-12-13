@@ -56,6 +56,12 @@
     }
   });
 
+  // Wide screens: past 150px of scrolling the header becomes a white bar
+  // fixed at the top (CSS does the rest), as on the old site.
+  const stick = () => header.classList.toggle("is-stuck", window.scrollY > 150);
+  window.addEventListener("scroll", stick, { passive: true });
+  stick();
+
   // Clicking or tabbing anywhere outside the header closes everything.
   document.addEventListener("click", (event) => {
     if (!header.contains(event.target)) closeAll();
