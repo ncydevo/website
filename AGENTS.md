@@ -51,7 +51,9 @@ For changes beyond content. **Read `docs/decisions/` first**: each record explai
 
 ## Deploying
 
-The code is on GitHub at `ncydevo/website` (branch `main`). Cloudflare Workers hosts the site and deploys every push to `main` automatically, a minute or two later (decision 0012). So publishing a change means committing it and pushing to `main`.
+The code is on GitHub at `ncydevo/website` (branch `main`). Cloudflare Workers hosts the site and deploys every change to `main` automatically, a minute or two later (decision 0012).
+
+To publish a change, commit it on a new branch, push the branch, and open a pull request into `main` (`gh pr create`). GitHub runs `npm run check` on the pull request (`.github/workflows/check.yml`). The pull request merges once the check passes and a maintainer approves it, and merging publishes it. A branch rule on `main` blocks direct pushes.
 
 - Settings live in `wrangler.jsonc`. It serves `_site/` as static files, sends missing pages to `404.html`, and adds trailing slashes. Cloudflare applies `_site/_redirects` as 301 redirects (0009).
 - In Cloudflare's dashboard the build command is `npm run check` and the deploy command is `npx wrangler deploy`. A failing check stops the deploy, so a broken site never goes live.
