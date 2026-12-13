@@ -4,11 +4,12 @@ title: Devo Team
 description: NCYD’s Devo Team, NRTH DEVO and NRTH WERX, is for intermediate-to-advanced mountain bikers in grades 6–12 looking for an equity-focused, fun-loving community.
 
 hero:
+  layout: boxed
   title: Helping youth find identity and purpose through mountain biking
   intro: |
     Our Devo Team - NRTH WERX and NRTH DEVO is for intermediate-to-advanced riders 6th - 12th grade who are looking for an equity-focused, fun-loving community.
 
-    **Registration for 2027 NRTH DEVO is open! (NRTH WERX is closed).**
+    Registration for 2027 NRTH DEVO is open! (NRTH WERX is closed).
   image: /images/devo-team/0b6a5466-2.jpg
   alt: A racer rides down a dirt drop on a race course.
   buttons:
