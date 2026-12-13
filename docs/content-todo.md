@@ -4,7 +4,6 @@ These are known problems with the site's *content*, not its code. They were carr
 
 ## Needs the owner's decision
 
-- **Adult Programs: the gym rentals card.** Gym rentals are going away, and `/about-us/gym-rentals/` now returns "page not found". The card's old "LEARN MORE" button linked there and has been removed. Replace the card or delete it: `src/our-programs/adult-programs.md` (look for `TODO (owner)`).
 - **Leadership: stand-in photos.** Penny Rients, Christina Fanola, Dan Lind and Penelope Specker use the placeholder image. Add their photos to `src/images/team/` and update `src/_data/team.json`.
 
 ## Copy to fix
@@ -32,6 +31,8 @@ These are known problems with the site's *content*, not its code. They were carr
   File: `src/our-programs/youth-programs/devo-team.md`.
 
 ## Changed during the rebuild (for the record)
+
+- Adult Programs: the Private Gym Space Rental card was removed (gym rentals are going away; owner decision, 2026-12-12).
 
 - Tax ID corrected to 82-1248279 on Donate and Volunteer (they said …278).
 - Internal links now use canonical addresses. For example, "Meet Our Leaders" goes to `/about-us/leadership/`.

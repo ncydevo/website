@@ -18,12 +18,6 @@ sections:
         text: Coming soon!
         image: /images/adult-programs/pxl-20250504-135343165-1.jpg
         alt: A coach helps a rider adjust their bike during a coaching session.
-      # TODO (owner): gym rentals are going away, and /about-us/gym-rentals/ now
-      # returns 404. The old "LEARN MORE" button linked there; it was removed.
-      # Replace or remove this card. See content-todo.md.
-      - title: Private Gym Space Rental
-        image: /images/adult-programs/10123c7f-4915-4205-9cf1-07ef8cf1413d.jpg
-        alt: The NCYD gym, with weights, racks and colorful wall murals.
 
   - type: text
     heading: Empowering femme individuals
