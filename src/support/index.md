@@ -19,7 +19,9 @@ sections:
 
       ---
 
-      **Our mission:** Work with youth to build a community where they can find identity and purpose through the bicycle.
+      ###### Our mission
+
+      #### Work with youth to build a community where they can find identity and purpose through the bicycle.
     buttons:
       - text: Volunteer
         url: /about-us/volunteer/
