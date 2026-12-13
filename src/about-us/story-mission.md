@@ -15,15 +15,15 @@ sections:
     image: /images/story/img-1714.jpg
     alt: A grinning young rider with a mud-splattered face and helmet.
     body: |
-      ## Our Mission
+      ### Our Mission
 
       Work with youth to build a community where they can find identity and purpose through the bicycle.
 
-      ## Our Vision
+      ### Our Vision
 
       Create equitable opportunity for youth to develop and socially connect through cycling as a lifelong activity.
 
-      ## Our Values
+      ### Our Values
 
       **Community:** Collaborate to build strong and vibrant communities.
 

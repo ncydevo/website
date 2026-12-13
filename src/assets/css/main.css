@@ -60,12 +60,12 @@
   --text-small: 0.875rem;
   --text-label: 0.8125rem;                            /* 13px: nav, buttons */
   --text-lead: 1.25rem;                               /* hero intro */
-  --text-h1: clamp(2.5rem, 1.9rem + 2.4vw, 3.4375rem); /* 40px → 55px */
-  --text-h2: clamp(2.1875rem, 1.95rem + 1vw, 2.5rem);  /* 35px → 40px */
-  --text-h3: 1.75rem;
+  --text-h1: 4.125rem;   /* 66px; 55px and 40px on smaller screens, below */
+  --text-h2: 3.125rem;   /* 50px; 40px and 35px below */
+  --text-h3: 2rem;       /* 32px; 30px below */
   --text-h4: 1.5rem;
   --text-h5: 1.25rem;
-  --text-h6: 1.125rem;
+  --text-h6: 1rem;
   --leading-body: 1.4;
   --leading-heading: 1.16;
   --tracking-heading: -0.015em;
@@ -98,6 +98,9 @@
 @media (min-width: 90.0625rem) { :root { --container: 81.25rem; } }
 @media (max-width: 75rem) { :root { --container: 60rem; } }
 @media (max-width: 64rem) { :root { --gutter: 7vw; --edge: 7vw; } }
+/* Heading sizes step down at the old theme's breakpoints */
+@media (max-width: 85.375rem) { :root { --text-h1: 3.4375rem; --text-h2: 2.5rem; } } /* 1366px: 55 / 40 */
+@media (max-width: 42.5rem) { :root { --text-h1: 2.5rem; --text-h2: 2.1875rem; --text-h3: 1.875rem; } } /* 680px: 40 / 35 / 30 */
 
 /* 3. Reset (modern, minimal) */
 *, *::before, *::after { box-sizing: border-box; }
@@ -127,12 +130,12 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: var(--tracking-heading);
   text-wrap: balance;
 }
-h1 { font-family: var(--font-display); font-size: var(--text-h1); font-weight: 600; }
+h1 { font-family: var(--font-display); font-size: var(--text-h1); font-weight: 600; line-height: 1.15; }
 h2 { font-size: var(--text-h2); font-weight: 600; }
-h3 { font-size: var(--text-h3); }
+h3 { font-size: var(--text-h3); line-height: 1.25; }
 h4 { font-size: var(--text-h4); line-height: 1.25; }
 h5 { font-size: var(--text-h5); line-height: 1.3; }
-h6 { font-size: var(--text-h6); }
+h6 { font-size: var(--text-h6); font-weight: 500; }
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--color-accent-strong); }
@@ -537,6 +540,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .values__title {
   margin-top: var(--space-5);
   font-size: var(--text-h4);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -589,6 +593,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .card__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .cards--4 .card__media img { aspect-ratio: 4 / 5; }
 .card__title { font-size: var(--text-h4); }
+.card__media + .card__title { font-size: var(--text-h3); } /* photo cards had bigger titles on the old site */
 .card .button-row { margin-top: auto; padding-top: var(--space-3); }
 /* A single card is centred and larger, so it doesn't sit alone on the left */
 .cards--single { grid-template-columns: 1fr !important; max-width: 48rem; margin-inline: auto; text-align: center; }
@@ -604,7 +609,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .cards__note, .prose blockquote { position: relative; padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + 1.75rem); background: var(--color-surface-strong); }
 .cards__note { margin-top: var(--space-8); }
 .cards__note::before, .prose blockquote::before { content: "*"; position: absolute; left: var(--space-5); top: var(--space-4); font-size: 1.75rem; font-weight: 700; line-height: 1; }
-.cards__note-title { margin-bottom: var(--space-2); font-size: 1rem; }
+.cards__note-title { margin-bottom: var(--space-2); font-size: 1.0625rem; } /* 17px */
 /* In Markdown, a line starting with "> " becomes this note box; its opening
    bold words sit on their own line as the title. */
 .prose blockquote p > strong:first-child { display: block; margin-bottom: var(--space-2); }

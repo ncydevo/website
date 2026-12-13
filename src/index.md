@@ -103,6 +103,7 @@ sections:
     image: /images/home/cool-facts.jpg
     alt: A young rider with face paint and a coach take a smiling selfie at a race.
     heading: Cool facts about us
+    headingLevel: 3
     body: |
       - We are youth-led.
       - We go on mountain biking adventures around the country.
@@ -127,9 +128,9 @@ sections:
     image: /images/home/get-in-touch.jpg
     alt: A group of riders looks out over a city from a rocky overlook.
     body: |
-      ## Want to learn more or work on an initiative together?
+      ### Want to learn more or work on an initiative together?
 
-      ## Or say hello and talk about the power of cycling?
+      ### Or say hello and talk about the power of cycling?
 
-      ## Get in touch!
+      ### Get in touch!
 ---

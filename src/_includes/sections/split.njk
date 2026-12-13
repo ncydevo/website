@@ -12,7 +12,8 @@
       <p class="eyebrow">{{ section.label }}</p>
       {%- endif %}
       {%- if section.heading %}
-      <h2>{{ section.heading }}</h2>
+      {%- set level = section.headingLevel or 2 %}
+      <h{{ level }}>{{ section.heading }}</h{{ level }}>
       {%- endif %}
       {%- if section.body %}
       {{ section.body | renderContent("md") | safe }}
