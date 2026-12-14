@@ -1,9 +1,10 @@
 {#- Split: a photo beside text.
     Fields: image + alt, heading, label (small line above the heading), body
     (Markdown), buttons, imagePosition (left | right, default left),
-    background (white | grey | page | dark | accent). -#}
+    background (white | grey | page | dark | accent),
+    layout: facts (Home "Cool facts": bigger photo, narrow text column, caps heading, light tight list). -#}
 <section class="section section--{{ section.background or 'white' }}{% if section.textFont == 'archivo' %} section--archivo{% endif %}">
-  <div class="container split{% if section.imagePosition == 'right' %} split--image-right{% endif %}">
+  <div class="container split{% if section.imagePosition == 'right' %} split--image-right{% endif %}{% if section.layout %} split--{{ section.layout }}{% endif %}">
     <div class="split__media">
       <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 64rem) 34rem, 100vw">
     </div>
