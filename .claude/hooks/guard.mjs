@@ -7,6 +7,7 @@
 // Exit code 2 stops the command and shows the message to Claude.
 import { readFileSync } from "node:fs";
 
+const SENSITIVE_API = /\/pulls\/\d+\/merge|\/merges\b|\/git\/refs|\/rulesets|\/branches\/[^\s/]+\/protection/;
 const GIT_GLOBAL_WITH_VALUE = new Set(["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"]);
 
 // Split on shell separators, then into words (quotes stripped).
@@ -60,8 +61,8 @@ export function blocked(line) {
     if (cmd === "gh" || cmd?.endsWith("/gh")) {
       const sub = rest.filter((a, i) => !a.startsWith("-") && !/^(-R|--repo|--hostname)$/.test(rest[i - 1] || ""));
       if (sub[0] === "pr" && sub[1] === "merge") return "Merging is done by Carlos or Ryan after review, not from here.";
-      // The staff skills never need `gh api`; allow only plain reads.
-      if (sub[0] === "api" && (sub[1] === "graphql" || rest.some(a => /^(-X|--method|-f|-F|--field|--raw-field|--input)$|^-X\w|^--method=/.test(a)) && !rest.some((a, i) => /^(-X|--method)$/.test(rest[i - 1] || "") && /^get$/i.test(a))))
+      // The staff skills never need `gh api`: allow only a plain read (no method or field options at all).
+      if (sub[0] === "api" && (sub[1] === "graphql" || rest.some(a => /^(-X|--method|-f|-F|--field|--raw-field|--input)(=|$)|^-X./.test(a)) || SENSITIVE_API.test(line)))
         return "GitHub API calls that change anything aren't allowed here.";
     }
   }
@@ -75,6 +76,7 @@ function backstop(line) {
     if (/(^|[\s:+'"\/])(refs\/)?(heads\/)?main(?![\w.\/-])/.test(c.slice(c.search(/\bpush\b/)))) return "Pushing to main is not allowed. Push a branch and open a pull request.";
     if (/\s(--force\S*|--mirror|--all|--delete|-[a-z]*[fd][a-z]*)(\s|$)|\s\+\S/.test(c)) return "That kind of push is not allowed here.";
   }
+  if (/\bgh\b.*\bapi\b/.test(c) && SENSITIVE_API.test(c)) return "GitHub API calls that change anything aren't allowed here.";
   if (/\bgh\b.*\bpr\b.*\bmerge\b|mergePullRequest|updateRef|\bupdate-ref\b.*\bmain\b/.test(c)) return "Merging or moving main is done by Carlos or Ryan, not from here.";
   return null;
 }
@@ -99,6 +101,9 @@ if (process.argv.includes("--test")) {
     "gh api graphql -f query='mutation { mergePullRequest(input:{pullRequestId:\"x\"}) { clientMutationId } }'",
     "gh api repos/ncydevo/website/merges -f base=main -f head=x", "gh api --method PUT repos/ncydevo/website/pulls/4/merge",
     "bash -c 'git push origin main'", "sh -c \"git push --force origin x\"", "if true; then git push origin main; fi",
+    "gh api -X GET -X PUT repos/ncydevo/website/pulls/4/merge", "gh api -XPUT repos/x/y/pulls/4/merge",
+    "gh api --method=PUT repos/x/y/pulls/4/merge", "gh api -X GET repos/x/y/rulesets", "gh api repos/x/y/branches/main/protection",
+    "bash -c 'gh api -X PATCH repos/x/y/git/refs/heads/main'",
     "timeout 60 git push origin main", "echo x | xargs git push origin main", "{ git push origin main; }",
   ]) assert.ok(blocked(bad), `should block: ${bad}`);
   for (const ok of [
