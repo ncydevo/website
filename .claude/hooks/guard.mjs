@@ -49,7 +49,7 @@ function checkGitPush(args) {
 
 export function blocked(line) {
   for (let words of commands(line)) {
-    while (words.length && /^(env|command|exec|nohup|time|sudo)$|^\w+=/.test(words[0])) words = words.slice(1);
+    while (words.length && /^(env|command|exec|nohup|time|sudo|xargs|nice|timeout|then|do|else|if|while|until|\{|\(|!|-\S+|\d+[smh]?)$|^\w+=/.test(words[0])) words = words.slice(1);
     const [cmd, ...rest] = words;
     if (cmd === "git" || cmd?.endsWith("/git")) {
       let i = 0;
@@ -58,11 +58,24 @@ export function blocked(line) {
       if (rest[i] === "update-ref" && rest.slice(i + 1).some(isMain)) return "Changing main directly is not allowed.";
     }
     if (cmd === "gh" || cmd?.endsWith("/gh")) {
-      if (rest[0] === "pr" && rest[1] === "merge") return "Merging is done by Carlos or Ryan after review, not from here.";
-      if (rest[0] === "api" && rest.some(a => /\/pulls\/\d+\/merge|\/merges\b|\/git\/refs|\/rulesets|\/branches\/[^/]+\/protection/.test(a)))
-        return "That GitHub API call could publish or change protections; it's not allowed here.";
+      const sub = rest.filter((a, i) => !a.startsWith("-") && !/^(-R|--repo|--hostname)$/.test(rest[i - 1] || ""));
+      if (sub[0] === "pr" && sub[1] === "merge") return "Merging is done by Carlos or Ryan after review, not from here.";
+      // The staff skills never need `gh api`; allow only plain reads.
+      if (sub[0] === "api" && (sub[1] === "graphql" || rest.some(a => /^(-X|--method|-f|-F|--field|--raw-field|--input)$|^-X\w|^--method=/.test(a)) && !rest.some((a, i) => /^(-X|--method)$/.test(rest[i - 1] || "") && /^get$/i.test(a))))
+        return "GitHub API calls that change anything aren't allowed here.";
     }
   }
+  return backstop(line);
+}
+
+// Fail closed: catch what the word-by-word parse might miss (sh -c "...", odd quoting).
+function backstop(line) {
+  const c = line.replace(/\s+/g, " ");
+  if (/\bgit\b.*\bpush\b/.test(c)) {
+    if (/(^|[\s:+'"\/])(refs\/)?(heads\/)?main(?![\w.\/-])/.test(c.slice(c.search(/\bpush\b/)))) return "Pushing to main is not allowed. Push a branch and open a pull request.";
+    if (/\s(--force\S*|--mirror|--all|--delete|-[a-z]*[fd][a-z]*)(\s|$)|\s\+\S/.test(c)) return "That kind of push is not allowed here.";
+  }
+  if (/\bgh\b.*\bpr\b.*\bmerge\b|mergePullRequest|updateRef|\bupdate-ref\b.*\bmain\b/.test(c)) return "Merging or moving main is done by Carlos or Ryan, not from here.";
   return null;
 }
 
@@ -82,10 +95,17 @@ if (process.argv.includes("--test")) {
     "env GIT_TRACE=1 git push origin main", "/usr/bin/git push origin main", "git push -- origin main",
     "gh pr merge 4 --squash", "gh api -X PUT repos/ncydevo/website/pulls/4/merge",
     "gh api repos/ncydevo/website/git/refs/heads/main -X PATCH", "git update-ref refs/heads/main HEAD",
+    "gh -R ncydevo/website pr merge 4", "gh pr --repo ncydevo/website merge 4",
+    "gh api graphql -f query='mutation { mergePullRequest(input:{pullRequestId:\"x\"}) { clientMutationId } }'",
+    "gh api repos/ncydevo/website/merges -f base=main -f head=x", "gh api --method PUT repos/ncydevo/website/pulls/4/merge",
+    "bash -c 'git push origin main'", "sh -c \"git push --force origin x\"", "if true; then git push origin main; fi",
+    "timeout 60 git push origin main", "echo x | xargs git push origin main", "{ git push origin main; }",
   ]) assert.ok(blocked(bad), `should block: ${bad}`);
   for (const ok of [
     "git push -u origin edit-donate-deadline", "git push -u origin maintenance-page", "git push origin mainly-photos",
     "npm run check", "git status", "gh pr create --base main --title x", "gh pr view 4", "git log --oneline main",
+    "gh pr list --state all --limit 10", "gh pr view 4 --json mergeCommit", "gh api repos/ncydevo/website/pulls/4",
+    "gh pr close 4 --delete-branch", "git revert --no-edit -m 1 abc123",
   ]) assert.equal(blocked(ok), null, `should allow: ${ok}`);
   console.log("guard: all tests pass");
 } else if (process.argv[1]?.endsWith("guard.mjs")) {
