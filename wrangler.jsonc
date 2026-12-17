@@ -7,8 +7,12 @@
   // can't switch it off. (Once ncydevo.org is live it's fine to keep: every
   // page's canonical link points search engines at ncydevo.org.)
   "workers_dev": true,
-  // No public preview addresses for unreleased versions.
-  "preview_urls": false,
+  // Each pull request gets a preview at <branch>-ncydevo.<account>.workers.dev,
+  // linked in a comment on the pull request (decision 0020).
+  "preview_urls": true,
+  // Previews use the same settings as the live site. Cloudflare requires this
+  // block, even empty.
+  "previews": {},
   "assets": {
     "directory": "./_site",
     // Missing pages get the branded 404 page, with a 404 status.
