@@ -53,10 +53,10 @@ For changes beyond content. **Read `docs/decisions/` first**: each record explai
 
 The code is on GitHub at `ncydevo/website` (branch `main`). Cloudflare Workers hosts the site and deploys every change to `main` automatically, a minute or two later (decision 0012).
 
-To publish a change, commit it on a new branch, push the branch, and open a pull request into `main` (`gh pr create`). GitHub runs `npm run check` on the pull request (`.github/workflows/check.yml`). The pull request merges once the check passes and a maintainer approves it, and merging publishes it. A branch rule on `main` blocks direct pushes.
+To publish a change, commit it on a new branch, push the branch, and open a pull request into `main` (`gh pr create`). GitHub runs `npm run check` on the pull request (`.github/workflows/check.yml`). Cloudflare builds a preview of the pull request and comments its link there; send that link to whoever reviews the change (0020). The pull request merges once the check passes and a maintainer approves it, and merging publishes it. A branch rule on `main` blocks direct pushes.
 
 - Settings live in `wrangler.jsonc`. It serves `_site/` as static files, sends missing pages to `404.html`, and adds trailing slashes. Cloudflare applies `_site/_redirects` as 301 redirects (0009).
-- In Cloudflare's dashboard the build command is `npm run check` and the deploy command is `npx wrangler deploy`. A failing check stops the deploy, so a broken site never goes live.
+- In Cloudflare's dashboard the build command is `npm run check` and the deploy command is `npx wrangler deploy`. Every other branch runs the build command, then `npx wrangler preview`. A failing check stops the deploy or preview, so a broken site never goes live.
 - To try the production setup locally: `npm run check`, then `npx wrangler dev`.
 - `/about-us/gym-rentals/` stays missing on purpose (0002).
 
