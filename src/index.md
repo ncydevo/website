@@ -103,6 +103,7 @@ sections:
     image: /images/home/cool-facts.jpg
     alt: A young rider with face paint and a coach take a smiling selfie at a race.
     heading: Cool facts about us
+    layout: facts
     textFont: archivo
     headingLevel: 3
     body: |

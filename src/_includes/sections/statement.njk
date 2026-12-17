@@ -1,7 +1,7 @@
 {#- Statement: one big sentence on a dark band, such as the mission.
     Fields: label (small line above, e.g. "Our Mission"), text,
     background (default dark). -#}
-<section class="section section--{{ section.background or 'dark' }}">
+<section class="section section--{{ section.background or 'dark' }} section--statement">
   <div class="container statement">
     {%- if section.label %}
     <h2 class="eyebrow">{{ section.label }}</h2>
