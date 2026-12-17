@@ -27,6 +27,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Lexend Giga";
+  src: url("/assets/fonts/lexend-giga-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
   font-family: "Roboto";
   src: url("/assets/fonts/roboto-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
@@ -483,6 +489,7 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 }
 .hero__subtitle { margin-top: var(--space-2); font-weight: 700; }
 .hero__text .lead { margin-top: var(--space-5); }
+.hero__text .lead > * + * { margin-top: 1.5rem; } /* the old heroes leave a blank line between paragraphs */
 .hero__text .button-row { margin-top: var(--space-6); }
 .hero__media { aspect-ratio: 4 / 3; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
@@ -501,6 +508,21 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .hero--centered .hero__text { max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter); background: none; }
 .hero--centered .hero__media { position: relative; width: calc(100% - 2 * var(--gutter)); max-width: var(--container); height: 37.5rem; margin: 3.125rem auto 0; aspect-ratio: auto; } /* 600px tall at every width */
 .hero--centered .hero__media img { position: static; }
+/* layout: boxed (Devo Team): a 131px grey band, then on white a box at the
+   content's left edge, 94% of the content width: text panel and photo in two
+   equal columns. Smaller screens use the default hero. */
+@media (min-width: 64.0625rem) {
+  .hero--boxed {
+    grid-template-columns: calc((100% - var(--container)) / 2) calc(var(--container) * 0.47) calc(var(--container) * 0.47) 1fr;
+    min-height: 0;
+    padding: 1.875rem 0 0; /* 30px grey band under the header, as on split heroes */
+    background: linear-gradient(var(--color-surface-strong) 1.875rem, #fff 0);
+  }
+  .hero--boxed .hero__text { grid-column: 2; padding: 6.25rem; }
+  .hero--boxed h1 { margin-bottom: 0.5625rem; } /* 33px to the intro */
+  .hero--boxed .lead { font-size: 1.25rem; font-weight: 300; line-height: 1.5; }
+  .hero--boxed .hero__media { grid-column: 3; }
+}
 @media (min-width: 64.0625rem) {
   .hero--centered { padding-top: 3.75rem; } /* 60px under the header */
 }
@@ -750,11 +772,13 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .actions__link:hover { color: var(--color-accent-text) !important; background: var(--color-accent); }
 
 /* 10. Home page hero (layouts/home.njk): big words over a full-width photo */
+/* As on the old site: 800px tall, photo from the top left, no darkening or
+   text shadow, words and buttons near the bottom. */
 .home-hero {
   position: relative;
   display: grid;
   align-items: end;
-  min-height: min(46rem, 80vh);
+  height: 50rem;
   color: #fff;
   background: var(--color-inverse-bg);
   isolation: isolate;
@@ -762,41 +786,37 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .home-hero__image {
   position: absolute;
   inset: 0;
-  z-index: -2; /* below the darkening layer */
+  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 0 0;
 }
-/* darken the photo behind the words so white text stays readable */
-.home-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  /* dark only behind the words (bottom left); the rest of the photo shows through */
-  background:
-    linear-gradient(to right, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0.15) 45%, rgb(0 0 0 / 0) 70%),
-    linear-gradient(to top, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0) 55%);
-}
-.home-hero__content { padding-block: var(--space-8) var(--space-8); }
+.home-hero__content { padding-block: var(--space-8) 6.25rem; }
 .home-hero__title {
-  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
-  font-size: clamp(3rem, 1.5rem + 7vw, 7rem);
-  line-height: 0.95;
+  font-family: "Lexend Giga", var(--font-display);
+  font-size: 4.8125rem; /* 77px */
+  font-weight: 500;
+  line-height: 1.3; /* 100px */
+  letter-spacing: -0.5rem;
   text-transform: uppercase;
 }
 .home-hero__title span { display: block; }
 .home-hero__intro {
-  max-width: 40rem;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.6), 0 2px 16px rgb(0 0 0 / 0.5);
-  margin-top: var(--space-5);
-  font-size: var(--text-lead);
-  line-height: 1.5;
+  max-width: 53.75rem; /* 860px */
+  margin-top: 1.875rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.9375rem; /* 31px */
 }
-.home-hero .button-row { margin-top: var(--space-6); }
-.home-hero .button--outline { color: #fff; border-color: #fff; }
-.home-hero .button--outline:hover { color: var(--color-text); background: #fff; }
+.home-hero .button-row { margin-top: 1.875rem; }
+.home-hero .button--outline { background: #fff; }
+@media (max-width: 64rem) { .home-hero__title { font-size: 3rem; line-height: 1.1; } }
+@media (max-width: 42.5rem) {
+  .home-hero__title { font-size: 2.125rem; letter-spacing: -0.21875rem; }
+  .home-hero__intro { line-height: 1.1; }
+}
 
 /* Stats row (sections/stats.njk, data in _data/stats.json), matching the old
    site: a full-width black band, five columns split by 2px grey lines, each

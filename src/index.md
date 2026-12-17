@@ -14,7 +14,6 @@ hero:
   buttons:
     - text: Learn More
       url: /about-us/story-mission/
-      style: accent
     - text: View Youth Programs
       url: /our-programs/youth-programs/
       style: outline
