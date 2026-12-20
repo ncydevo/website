@@ -63,3 +63,5 @@ To publish a change, commit it on a new branch, push the branch, and open a pull
 ## History
 
 The site was rebuilt from WordPress in December 2026. `scripts/migration/` holds the scripts that pulled content and photos from the WordPress export. The export itself is in `reference/`, which isn't committed.
+
+`wiki/` holds a project wiki: what happened and why, kept current as work is done (rules in `.claude/rules/llm-wiki.md`). Start with `wiki/index.md`.
