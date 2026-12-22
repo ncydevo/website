@@ -1,6 +1,6 @@
 # 0003 One interior layout (modeled on ParkYDs), plus the home page
 
-**Date:** 2026-12-11 · **Status:** Accepted (fidelity rule superseded by 0016)
+**Date:** 2026-12-11 · **Status:** Accepted (fidelity rule ends at launch, 0019)
 
 ## Context
 The WordPress pages were laid out inconsistently, because getting a good layout in WordPress was hard.
