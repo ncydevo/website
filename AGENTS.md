@@ -34,6 +34,16 @@ Page files hold only content: words, photo paths and choices, written as setting
 
 Link to pages by their full address with a final slash: `/about-us/volunteer/`. Contact happens by email links (`mailto:info@ncydevo.org`); the site has no forms.
 
+## Editing for staff
+
+Most changes come from NCYD staff working in Claude Desktop (decision 0018). The skills in `.claude/skills/` walk through each job: `edit-site` (any change), `add-photo`, `publish-change` (opens the pull request), `undo-change`. Staff guide: `docs/editing-with-claude.md`.
+
+- Talk in plain words. Show code, file contents or diffs only when asked. Describe changes in terms of the page.
+- One request, one branch, one pull request. Show the change in the preview (the `site` server in `.claude/launch.json`) and get a "looks good" before publishing.
+- Ask before changing organization facts (`src/_data/site.json`), the shared bands (they change every page), or deleting a page. Every photo needs alt text, confirmed with the person.
+- Content only. For templates, CSS, scripts, settings, `.github/`, `.claude/` or anything needing a new decision record, stop and say it needs Carlos or Ryan.
+- Never push to `main`, force-push or merge; `.claude/hooks/guard.mjs` blocks these. Carlos or Ryan approves and merges.
+
 ## How the site is built
 
 For changes beyond content. **Read `docs/decisions/` first**: each record explains a choice and why it was made. When you make a new choice about how the site works, add a record there.
