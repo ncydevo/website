@@ -5,7 +5,8 @@
     Fields: heading, headingStyle (accent: a larger heading in brand blue), body (Markdown),
     buttons, background (white | grey | page),
     icon (optional: a small black PNG shown above each #### heading in the body),
-    rules (optional, with icon: true draws a line between those items). -#}
+    rules (optional, with icon: true draws a line between those items),
+    textSize: large (20px grey text, as on the old Sponsor page). -#}
 <section class="section section--{{ section.background or 'white' }}{% if section.textFont == 'archivo' %} section--archivo{% endif %}">
   {%- if section.heading and not section.body and not section.buttons %}
   <div class="container">
@@ -16,7 +17,7 @@
     {%- if section.heading %}
     <h2 class="section__heading{% if section.headingStyle == 'accent' %} section__heading--accent{% endif %}">{{ section.heading }}</h2>
     {%- endif %}
-    <div class="prose{% if section.rules %} prose--rules{% endif %}">
+    <div class="prose{% if section.rules %} prose--rules{% endif %}{% if section.textSize == 'large' %} prose--large{% endif %}">
       {%- if section.body and section.icon %}
       {{ section.body | renderContent("md") | replace("<h4>", '<div class="prose__icon"><img eleventy:ignore src="' + section.icon + '" alt="" data-decorative width="40" height="40"></div><h4>') | safe }}
       {%- elif section.body %}

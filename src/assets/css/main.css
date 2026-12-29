@@ -172,6 +172,7 @@ hr { border: 0; border-top: 1px solid var(--color-rule); }
 .prose > .prose__icon + h4 { margin-top: var(--space-3); }
 .prose > * + .prose__icon { margin-top: var(--space-6); }
 .prose--rules > .prose__icon ~ .prose__icon { padding-top: var(--space-6); border-top: 1px solid var(--color-rule); }
+.prose--large { font-size: 1.25rem; line-height: 1.75rem; color: #767676; } /* old #7a7a7a, darkened to pass 4.5:1 */
 .lead { font-size: var(--text-lead); }
 
 /* 5. Layout helpers */
@@ -512,8 +513,9 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .section__heading--accent { color: var(--color-accent-strong); font-size: var(--text-h1); line-height: 1.05; }
 .section__split { display: grid; gap: var(--space-5); }
 @media (min-width: 64rem) {
-  .section__split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: var(--space-8); }
-  .section__heading { position: sticky; top: var(--space-6); align-self: start; }
+  /* halves, as on the old site: heading 419px wide, text from the middle (720px at 1440) */
+  .section__split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .section__heading { position: sticky; top: var(--space-6); align-self: start; padding-right: 8.1875rem; }
 }
 
 /* Photo band: one photo across the full width (sections/photo.njk) */
@@ -584,6 +586,17 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
   .split--image-right .split__media { order: 2; }
 }
 
+/* layout: facts, as on the old Home "Cool facts" */
+.split--facts h3 { text-transform: uppercase; }
+.split--facts ul { padding-left: 0; list-style-position: inside; }
+.split--facts li { font-weight: 300; }
+.split--facts li + li { margin-top: 0; }
+@media (min-width: 64rem) {
+  .split--facts { grid-template-columns: 50% 1fr; column-gap: 6.6875rem; } /* photo 550px, text 107px to its right */
+  .split--facts .split__media img { aspect-ratio: 550 / 454; }
+  .split--facts .split__text { max-width: 23.5625rem; } /* 377px */
+}
+
 /* Quote */
 .quote blockquote p {
   font-size: var(--text-h3);
@@ -597,9 +610,14 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .quote figcaption::before { content: "— "; }
 
 /* Statement */
-.statement { max-width: 60rem; }
+/* As on the old site: centered, a light label, a near-black band, 142px above and ~177px below */
+.section--statement { padding-block: 8.875rem 11rem; }
+.section--statement.section--dark { background: #141414; }
+.statement { max-width: calc(55rem + 2 * var(--gutter)); text-align: center; } /* 880px of text */
+.statement .eyebrow { font-family: var(--font-text); font-size: 1.125rem; font-weight: 300; letter-spacing: 0; }
+.section--dark .statement .eyebrow { color: rgb(255 255 255 / 0.55); } /* 5.6:1 on #141414 */
 .statement__text {
-  margin-top: var(--space-4);
+  margin-top: 1.0625rem;
   font-size: var(--text-h2);
   font-weight: 600;
   line-height: var(--leading-heading);
@@ -624,6 +642,10 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .cards--4 .card__media img { aspect-ratio: 4 / 5; }
 .card__title { font-size: var(--text-h4); }
 .card__media + .card__title { font-size: var(--text-h3); } /* photo cards had bigger titles on the old site */
+/* Text cards on a dark band (Devo Team NRTH WERX / NRTH DEVO), as on the old site */
+.section--dark .cards--2 .card__title { font-size: var(--text-h3); }
+.section--dark .cards--2 .card__text { margin-top: 0.8125rem; }
+.section--dark .cards--2 .card__text > * + * { margin-top: 0.625rem; }
 .card .button-row { margin-top: auto; padding-top: var(--space-3); }
 /* A single card is centred and larger, so it doesn't sit alone on the left */
 .cards--single { grid-template-columns: 1fr !important; max-width: 48rem; margin-inline: auto; text-align: center; }
@@ -635,6 +657,13 @@ html:not(.js) .has-children:focus-within > .site-nav__sub { display: block; }
 .card__icon { width: 80px; height: 80px; margin-bottom: var(--space-3); object-fit: contain; object-position: left bottom; }
 .cards--icons .card__label { margin-top: calc(-1 * var(--space-1)); font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .cards--icons .card__text { margin-top: var(--space-3); color: var(--color-text-muted); }
+/* layout: list (About Us "What makes NCYD unique?"), as on the old site */
+.section__split--list .section__heading { font-family: var(--font-display); font-size: var(--text-h1); line-height: 1.15; }
+.cards--list { grid-template-columns: 1fr !important; gap: 0; }
+.cards--list .card { padding-block: var(--space-6); border-bottom: 1px solid var(--color-rule); }
+.cards--list .card:first-child { padding-top: 0; }
+.cards--list .card__icon { width: 40px; height: 40px; margin-bottom: var(--space-5); }
+.cards--list .card__text { margin-top: 0; color: inherit; }
 /* Footnote box under a card grid, e.g. the femme definition */
 .cards__note, .prose blockquote { position: relative; padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + 1.75rem); background: var(--color-surface-strong); }
 .cards__note { margin-top: var(--space-8); }

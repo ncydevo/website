@@ -104,6 +104,7 @@ sections:
 
   - type: text
     heading: Become a Community Partner
+    textSize: large
     body: |
       It takes a village to operate a non-profit organization. Our community partners are at the heart of it.
 

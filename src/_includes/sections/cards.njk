@@ -2,16 +2,19 @@
     Fields: heading, intro, columns (2 | 3 | 4, default 3), background (default grey),
     items: title, label (small line under the title, e.g. ages), text (Markdown), image + alt (optional),
     icon (optional small black PNG above the title, decorative), buttons (optional).
+    layout: list puts the heading on the left and stacks the items on the right with a line between them.
     note: optional { title, text (Markdown) } shown in a grey box under the grid. -#}
 <section class="section section--{{ section.background or 'grey' }}{% if section.textFont == 'archivo' %} section--archivo{% endif %}">
-  <div class="container">
-    {%- if section.heading %}
+  <div class="container{% if section.layout == 'list' %} section__split section__split--list{% endif %}">
+    {%- if section.heading and section.layout == 'list' %}
+    <h2 class="section__heading">{{ section.heading }}</h2>
+    {%- elif section.heading %}
     <h2 class="section__title{% if section.items | length == 1 %} section__title--center{% endif %}">{{ section.heading }}</h2>
     {%- endif %}
     {%- if section.intro %}
     <p class="section__intro">{{ section.intro }}</p>
     {%- endif %}
-    <ul class="cards cards--{{ section.columns or 3 }}{% if section.items[0].icon %} cards--icons{% endif %}{% if section.items | length == 1 %} cards--single{% endif %}" role="list">
+    <ul class="cards cards--{{ section.columns or 3 }}{% if section.items[0].icon %} cards--icons{% endif %}{% if section.items | length == 1 %} cards--single{% endif %}{% if section.layout == 'list' %} cards--list{% endif %}" role="list">
       {#- asyncEach: the Markdown filter is async (see layouts/interior.njk) #}
       {%- asyncEach item in section.items %}
       <li class="card">

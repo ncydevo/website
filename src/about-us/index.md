@@ -37,6 +37,7 @@ sections:
     alt: Four smiling teens in NCYD and team sweatshirts squeeze together for a photo.
 
   - type: cards
+    layout: list
     textFont: archivo
     heading: What makes NCYD unique?
     items:
